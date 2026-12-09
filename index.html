@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Página inicial estilo Windows 7 Frutiger Aero para prunbo.github.io — wallpapers, livros em PDF e arquivos públicos."
+    />
+
+    <!-- ===================================================================
+         TÍTULO DA ABA DO NAVEGADOR (altere livremente)
+         =================================================================== -->
+    <title>prunbo.github.io — Área de Trabalho Aero</title>
+
+    <!-- Ícone (favicon) estilo esfera de vidro Frutiger Aero -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%239eeeff'/%3E%3Cstop offset='40%25' stop-color='%231e88e5'/%3E%3Cstop offset='100%25' stop-color='%23082b5c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='29' fill='url(%23g)' stroke='%23e0f7ff' stroke-width='2'/%3E%3Cellipse cx='26' cy='18' rx='15' ry='8' fill='white' fill-opacity='0.45'/%3E%3Cpath d='M18 33c6-5 12-5 14 0s8 5 14 0' stroke='%2388ffcf' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+
+    <!-- Fonte de apoio caso o sistema não tenha "Segoe UI" instalada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS puro do tema Windows 7 Frutiger Aero -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div id="aero-desktop" class="aero-desktop">
+      <!-- Camada do papel de parede (alterada pela janela Personalização ou script.js) -->
+      <div id="wallpaper-layer" class="aero-wallpaper-layer" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           1. GADGET DE RELÓGIO DUPLO: BRASÍLIA (BRT) E UTC
+              Posicionado em destaque no canto superior esquerdo.
+              Dica: clique em qualquer horário para copiar o timestamp!
+           ================================================================= -->
+      <aside class="aero-clock-gadget" aria-label="Relógios de Brasília e UTC">
+        <div class="clock-top-row">
+          <span class="aero-clock-badge">
+            <span class="clock-dot clock-dot--brt"></span>
+            Brasília · BRT (UTC−3)
+          </span>
+          <span id="clock-greeting" class="clock-greeting">Olá, prunbo</span>
+        </div>
+
+        <!-- Horário de Brasília + relógio analógico de vidro -->
+        <div
+          id="clock-copy-brt"
+          class="clock-main-row aero-clock-clickable"
+          role="button"
+          tabindex="0"
+          title="Clique para copiar o horário de Brasília"
+        >
+          <div class="clock-main-text">
+            <div class="clock-digits-line">
+              <span id="clock-brt-hm" class="aero-clock-digits-main">--:--</span>
+              <span id="clock-brt-s" class="aero-clock-seconds-main">:--</span>
+            </div>
+            <p id="clock-brt-date" class="clock-date-label">Carregando data...</p>
+          </div>
+
+          <!-- Mostrador analógico clássico estilo Gadget do Windows 7 -->
+          <svg
+            id="analog-clock-gadget"
+            class="analog-clock-svg"
+            width="62"
+            height="62"
+            viewBox="0 0 80 80"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="acg-rim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#eef7ff" />
+                <stop offset="48%" stop-color="#8ab2d6" />
+                <stop offset="100%" stop-color="#35587a" />
+              </linearGradient>
+              <radialGradient id="acg-face" cx="45%" cy="35%" r="68%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="72%" stop-color="#e3eef8" />
+                <stop offset="100%" stop-color="#bed2e6" />
+              </radialGradient>
+              <linearGradient id="acg-shine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="40" r="38" fill="url(#acg-rim)" stroke="rgba(8,22,40,0.65)" stroke-width="1.4" />
+            <circle cx="40" cy="40" r="33.5" fill="url(#acg-face)" stroke="#557799" stroke-width="1" />
+            <g class="analog-ticks"></g>
+            <line class="hand-hour" x1="40" y1="43" x2="40" y2="20" stroke="#102945" stroke-width="3.2" stroke-linecap="round" />
+            <line class="hand-minute" x1="40" y1="44" x2="40" y2="13" stroke="#1b4675" stroke-width="2.1" stroke-linecap="round" />
+            <line class="hand-second" x1="40" y1="46" x2="40" y2="11" stroke="#0f8be0" stroke-width="1.2" stroke-linecap="round" />
+            <circle cx="40" cy="40" r="2.6" fill="#0f2b4a" stroke="#ffffff" stroke-width="0.8" />
+            <ellipse cx="40" cy="24" rx="23" ry="12" fill="url(#acg-shine)" />
+          </svg>
+        </div>
+
+        <div class="aero-clock-divider"></div>
+
+        <!-- Horário UTC em destaque -->
+        <div
+          id="clock-copy-utc"
+          class="clock-utc-row aero-clock-clickable"
+          role="button"
+          tabindex="0"
+          title="Clique para copiar o horário UTC"
+        >
+          <div class="clock-utc-meta">
+            <span class="aero-clock-badge clock-badge-fit">
+              <span class="clock-dot clock-dot--utc"></span>
+              Horário UTC
+            </span>
+            <span id="clock-utc-date" class="clock-utc-sub">----/--/-- · Universal</span>
+          </div>
+          <div class="clock-utc-value">
+            <span id="clock-utc-hm" class="aero-clock-digits-utc">--:--</span><span id="clock-utc-s" class="clock-utc-seconds">:--</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- =================================================================
+           2. BARRA DE PESQUISA RÁPIDA (ESTILO DASHBOARD DE PÁGINA INICIAL)
+              Se colar um link do YouTube aqui, aparece o botão "▶ Player".
+           ================================================================= -->
+      <form id="desktop-search-form" class="aero-search-bar" aria-label="Pesquisa rápida na web">
+        <a
+          href="https://prunbo.github.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="search-brand"
+          title="Abrir prunbo.github.io"
+        >
+          <span class="icon-slot" data-icone="globo" data-size="20"></span>
+          <span class="search-brand-text">prunbo.github.io</span>
+        </a>
+
+        <div class="aero-search-input-wrap">
+          <select id="search-engine" class="search-engine-select" aria-label="Mecanismo de busca">
+            <option value="google">Google</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="youtube">YouTube</option>
+            <option value="github">GitHub</option>
+          </select>
+
+          <input
+            id="search-input"
+            type="text"
+            class="search-input"
+            placeholder="Pesquisar no Google ou digitar um endereço..."
+            autocomplete="off"
+          />
+
+          <button
+            id="search-clear-btn"
+            type="button"
+            class="search-clear-btn is-hidden"
+            title="Limpar busca"
+            aria-label="Limpar busca"
+          >
+            ×
+          </button>
+        </div>
+
+        <button
+          id="search-play-yt-btn"
+          type="button"
+          class="aero-btn aero-btn--primary aero-btn--search is-hidden"
+          title="Abrir este link diretamente no Windows Media Player"
+        >
+          ▶ Player
+        </button>
+
+        <button
+          type="submit"
+          class="aero-btn aero-btn--primary aero-btn--search"
+          title="Pesquisar"
+          aria-label="Pesquisar"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="6.8" cy="6.8" r="4.8" stroke="currentColor" stroke-width="1.9" />
+            <path d="M10.5 10.5 L14.2 14.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+          <span class="search-btn-label">Buscar</span>
+        </button>
+      </form>
+
+      <!-- =================================================================
+           3. ÍCONES DA ÁREA DE TRABALHO (coluna esquerda)
+              Você pode adicionar novos atalhos copiando um <a> abaixo!
+           ================================================================= -->
+      <nav class="aero-desktop-icons" aria-label="Atalhos da área de trabalho">
+        <a
+          href="https://prunbo.github.io/wallpapers/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="aero-desktop-icon"
+          title="Abrir pasta de Wallpapers"
+        >
+          <span class="icon-slot icon-drop-shadow" data-icone="imagem" data-size="42"></span>
+          <span class="aero-desktop-icon-label">Wallpapers</span>
+        </a>
+
+        <a
+          href="https://prunbo.github.io/livros/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="aero-desktop-icon"
+          title="Abrir pasta de Livros em PDF"
+        >
+          <span class="icon-slot icon-drop-shadow" data-icone="livro" data-size="42"></span>
+          <span class="aero-desktop-icon-label">Livros em PDF</span>
+        </a>
+
+        <a
+          href="https://prunbo.github.io/arquivos/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="aero-desktop-icon"
+          title="Abrir pasta de Arquivos Públicos"
+        >
+          <span class="icon-slot icon-drop-shadow" data-icone="pasta" data-size="42"></span>
+          <span class="aero-desktop-icon-label">Arquivos</span>
+        </a>
+
+        <button
+          type="button"
+          class="aero-desktop-icon"
+          data-open-window="notepad"
+          title="Abrir Bloco de Notas"
+        >
+          <span class="icon-slot icon-drop-shadow" data-icone="notepad" data-size="42"></span>
+          <span class="aero-desktop-icon-label">Bloco de Notas</span>
+        </button>
+
+        <button
+          type="button"
+          class="aero-desktop-icon"
+          data-open-window="wmp"
+          title="Abrir Windows Media Player"
+        >
+          <span class="icon-slot icon-drop-shadow" data-icone="wmp" data-size="42"></span>
+          <span class="aero-desktop-icon-label">Media Player</span>
+        </button>
+      </nav>
+
+      <!-- Marca d'água discreta estilo Windows 7 -->
+      <div id="desktop-watermark" class="aero-desktop-watermark">
+        <div class="watermark-title">prunbo.github.io</div>
+        <div>Repositório Público · Wallpapers, PDFs &amp; Arquivos</div>
+      </div>
+
+      <!-- =================================================================
+           4. JANELA: BLOCO DE NOTAS DO WINDOWS 7
+              Arrastável, redimensionável, minimizável, maximizável e fechável.
+           ================================================================= -->
+      <section
+        id="window-notepad"
+        class="aero-window"
+        data-window-id="notepad"
+        data-min-width="300"
+        data-min-height="210"
+        role="dialog"
+        aria-label="Bloco de Notas"
+      >
+        <!-- Alças invisíveis de redimensionamento nas 8 bordas/cantos -->
+        <div class="aero-resize aero-resize--n" data-resize="n" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--s" data-resize="s" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--e" data-resize="e" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--w" data-resize="w" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--ne" data-resize="ne" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--nw" data-resize="nw" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--se" data-resize="se" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--sw" data-resize="sw" aria-hidden="true"></div>
+
+        <!-- Barra de título (arraste para mover · duplo clique maximiza/restaura) -->
+        <header class="aero-titlebar">
+          <div class="aero-titlebar-left">
+            <span class="icon-slot" data-icone="notepad" data-size="16"></span>
+            <span id="notepad-title" class="aero-titlebar-text" title="anotacoes.txt - Bloco de Notas">
+              anotacoes.txt - Bloco de Notas
+            </span>
+          </div>
+
+          <div class="aero-caption-controls">
+            <button type="button" class="aero-caption-btn aero-caption-btn--min" data-win-action="minimize" title="Minimizar" aria-label="Minimizar Bloco de Notas">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph">
+                <rect x="1" y="6.5" width="8" height="2" fill="#ffffff" />
+              </svg>
+            </button>
+            <button type="button" class="aero-caption-btn aero-caption-btn--max" data-win-action="maximize" title="Maximizar" aria-label="Maximizar Bloco de Notas">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph glyph-maximize">
+                <rect x="1.2" y="1.5" width="7.6" height="7" fill="none" stroke="#ffffff" stroke-width="1.3" />
+                <line x1="1.2" y1="2.9" x2="8.8" y2="2.9" stroke="#ffffff" stroke-width="1.1" />
+              </svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph glyph-restore">
+                <path d="M3 1.5h5.5V7H7" fill="none" stroke="#ffffff" stroke-width="1.2" />
+                <rect x="1.5" y="3.2" width="5.3" height="5.3" fill="none" stroke="#ffffff" stroke-width="1.25" />
+                <line x1="1.5" y1="4.4" x2="6.8" y2="4.4" stroke="#ffffff" stroke-width="1" />
+              </svg>
+            </button>
+            <button type="button" class="aero-caption-btn aero-caption-btn--close" data-win-action="close" title="Fechar" aria-label="Fechar Bloco de Notas">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph">
+                <path d="M1.8 1.8 L8.2 8.2 M8.2 1.8 L1.8 8.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="aero-window-body">
+          <!-- Input oculto para abrir arquivos .txt do computador -->
+          <input id="notepad-file-input" type="file" accept=".txt,.md,.log,.json,.html,.css,.js" class="is-hidden" />
+
+          <!-- Barra de menus clássica do Windows 7 -->
+          <div id="notepad-menubar" class="win7-menubar" role="menubar">
+            <!-- MENU: Arquivo -->
+            <div class="win7-menu-wrap" data-menu="arquivo">
+              <button type="button" class="win7-menu-trigger">Arquivo</button>
+              <div class="win7-dropdown is-hidden" role="menu">
+                <button type="button" class="win7-dropdown-item" data-np-action="new">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Novo</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-action="open">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Abrir arquivo .txt...</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-action="save">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Salvar agora</span></span>
+                  <span class="dropdown-shortcut">Ctrl+S</span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-action="download">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Baixar como .txt...</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-action="rename">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Renomear arquivo...</span></span>
+                </button>
+                <div class="win7-dropdown-sep"></div>
+                <button type="button" class="win7-dropdown-item" data-np-action="exit">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Sair</span></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- MENU: Editar -->
+            <div class="win7-menu-wrap" data-menu="editar">
+              <button type="button" class="win7-menu-trigger">Editar</button>
+              <div class="win7-dropdown is-hidden" role="menu">
+                <button type="button" class="win7-dropdown-item" data-np-action="copy-all">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Copiar tudo</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-action="select-all">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Selecionar tudo</span></span>
+                  <span class="dropdown-shortcut">Ctrl+A</span>
+                </button>
+                <div class="win7-dropdown-sep"></div>
+                <button type="button" class="win7-dropdown-item" data-np-action="time-brt">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Hora/data (Brasília)</span></span>
+                  <span class="dropdown-shortcut">F5</span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-action="time-utc">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Hora/data (UTC)</span></span>
+                </button>
+                <div class="win7-dropdown-sep"></div>
+                <button type="button" class="win7-dropdown-item" data-np-action="clear">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Limpar texto</span></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- MENU: Formatar -->
+            <div class="win7-menu-wrap" data-menu="formatar">
+              <button type="button" class="win7-menu-trigger">Formatar</button>
+              <div class="win7-dropdown is-hidden" role="menu">
+                <button type="button" class="win7-dropdown-item" data-np-action="toggle-wrap">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check="wrap">✓</span><span>Quebra automática de linha</span></span>
+                </button>
+                <div class="win7-dropdown-sep"></div>
+                <button type="button" class="win7-dropdown-item" data-np-font="'Consolas', 'DejaVu Sans Mono', monospace">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check-font="'Consolas', 'DejaVu Sans Mono', monospace">✓</span><span>Fonte: Consolas</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-font="'Lucida Console', 'Monaco', monospace">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check-font="'Lucida Console', 'Monaco', monospace"></span><span>Fonte: Lucida Console</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-font="'Courier New', Courier, monospace">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check-font="'Courier New', Courier, monospace"></span><span>Fonte: Courier New</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-font="'Segoe UI', 'Open Sans', sans-serif">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check-font="'Segoe UI', 'Open Sans', sans-serif"></span><span>Fonte: Segoe UI</span></span>
+                </button>
+                <div class="win7-dropdown-sep"></div>
+                <button type="button" class="win7-dropdown-item" data-np-size="12">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check-size="12"></span><span>Tamanho: 12px</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-size="13">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check-size="13">✓</span><span>Tamanho: 13px</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-size="15">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check-size="15"></span><span>Tamanho: 15px</span></span>
+                </button>
+                <button type="button" class="win7-dropdown-item" data-np-size="17">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check-size="17"></span><span>Tamanho: 17px</span></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- MENU: Exibir -->
+            <div class="win7-menu-wrap" data-menu="exibir">
+              <button type="button" class="win7-menu-trigger">Exibir</button>
+              <div class="win7-dropdown is-hidden" role="menu">
+                <button type="button" class="win7-dropdown-item" data-np-action="toggle-status">
+                  <span class="dropdown-left"><span class="dropdown-check" data-check="status">✓</span><span>Barra de status</span></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- MENU: Ajuda -->
+            <div class="win7-menu-wrap" data-menu="ajuda">
+              <button type="button" class="win7-menu-trigger">Ajuda</button>
+              <div class="win7-dropdown is-hidden" role="menu">
+                <button type="button" class="win7-dropdown-item" data-np-action="about">
+                  <span class="dropdown-left"><span class="dropdown-check"></span><span>Sobre o Bloco de Notas</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Área de edição de texto -->
+          <textarea
+            id="notepad-textarea"
+            class="win7-notepad-textarea"
+            spellcheck="false"
+            aria-label="Área de texto do Bloco de Notas"
+          ></textarea>
+
+          <!-- Barra de status inferior -->
+          <div id="notepad-statusbar" class="win7-statusbar">
+            <span id="notepad-status-msg" class="statusbar-msg">Salvo automaticamente</span>
+            <div class="statusbar-cells">
+              <span id="notepad-cursor-pos" class="win7-statusbar-cell">Ln 1, Col 1</span>
+              <span id="notepad-char-count" class="win7-statusbar-cell hide-xs">0 carac.</span>
+              <span class="win7-statusbar-cell">UTF-8</span>
+            </div>
+          </div>
+
+          <!-- Diálogo interno: Renomear arquivo -->
+          <div id="notepad-modal-rename" class="win7-inner-modal is-hidden">
+            <form id="notepad-rename-form" class="win7-modal-box">
+              <h3 class="win7-modal-title">Renomear arquivo</h3>
+              <input id="notepad-rename-input" type="text" class="win7-modal-input" />
+              <div class="win7-modal-actions">
+                <button type="button" class="aero-btn" data-close-np-modal="rename">Cancelar</button>
+                <button type="submit" class="aero-btn aero-btn--primary">Salvar</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Diálogo interno: Sobre o Bloco de Notas -->
+          <div id="notepad-modal-about" class="win7-inner-modal is-hidden">
+            <div class="win7-modal-box win7-modal-box--wide">
+              <div class="win7-about-head">
+                <span class="icon-slot" data-icone="notepad" data-size="32"></span>
+                <div>
+                  <h3 class="win7-modal-title win7-modal-title--tight">Bloco de Notas — Aero</h3>
+                  <p class="win7-about-sub">prunbo.github.io</p>
+                </div>
+              </div>
+              <p class="win7-about-text">
+                Editor de notas rápido inspirado no Windows 7, feito em HTML, CSS e JavaScript puros.
+                Suas anotações ficam gravadas localmente no navegador (<code>localStorage</code>).
+              </p>
+              <div class="win7-modal-actions">
+                <button type="button" class="aero-btn aero-btn--primary" data-close-np-modal="about">OK</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escudo invisível durante arraste de janelas -->
+          <div class="aero-window-shield" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. JANELA: WINDOWS MEDIA PLAYER 12 (YOUTUBE VÍDEO & ÁUDIO)
+              Cole ou arraste qualquer link do YouTube e alterne Vídeo/Áudio.
+           ================================================================= -->
+      <section
+        id="window-wmp"
+        class="aero-window"
+        data-window-id="wmp"
+        data-min-width="445"
+        data-min-height="290"
+        role="dialog"
+        aria-label="Windows Media Player"
+      >
+        <div class="aero-resize aero-resize--n" data-resize="n" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--s" data-resize="s" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--e" data-resize="e" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--w" data-resize="w" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--ne" data-resize="ne" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--nw" data-resize="nw" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--se" data-resize="se" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--sw" data-resize="sw" aria-hidden="true"></div>
+
+        <header class="aero-titlebar">
+          <div class="aero-titlebar-left">
+            <span class="icon-slot" data-icone="wmp" data-size="16"></span>
+            <span id="wmp-title" class="aero-titlebar-text" title="Windows Media Player">
+              Windows Media Player
+            </span>
+          </div>
+
+          <div class="aero-caption-controls">
+            <button type="button" class="aero-caption-btn aero-caption-btn--min" data-win-action="minimize" title="Minimizar (o áudio continua tocando)" aria-label="Minimizar Windows Media Player">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph">
+                <rect x="1" y="6.5" width="8" height="2" fill="#ffffff" />
+              </svg>
+            </button>
+            <button type="button" class="aero-caption-btn aero-caption-btn--max" data-win-action="maximize" title="Maximizar" aria-label="Maximizar Windows Media Player">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph glyph-maximize">
+                <rect x="1.2" y="1.5" width="7.6" height="7" fill="none" stroke="#ffffff" stroke-width="1.3" />
+                <line x1="1.2" y1="2.9" x2="8.8" y2="2.9" stroke="#ffffff" stroke-width="1.1" />
+              </svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph glyph-restore">
+                <path d="M3 1.5h5.5V7H7" fill="none" stroke="#ffffff" stroke-width="1.2" />
+                <rect x="1.5" y="3.2" width="5.3" height="5.3" fill="none" stroke="#ffffff" stroke-width="1.25" />
+                <line x1="1.5" y1="4.4" x2="6.8" y2="4.4" stroke="#ffffff" stroke-width="1" />
+              </svg>
+            </button>
+            <button type="button" class="aero-caption-btn aero-caption-btn--close" data-win-action="close" title="Fechar" aria-label="Fechar Windows Media Player">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph">
+                <path d="M1.8 1.8 L8.2 8.2 M8.2 1.8 L1.8 8.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="aero-window-body aero-window-body--dark">
+          <div id="wmp-root" class="wmp-root" tabindex="-1">
+            <!-- Barra superior: URL do YouTube + botão Tocar + Vídeo/Áudio + Lista -->
+            <form id="wmp-url-form" class="wmp-topbar">
+              <input
+                id="wmp-url-input"
+                type="text"
+                class="wmp-url-input"
+                placeholder="Cole ou arraste qualquer link do YouTube aqui..."
+                aria-label="Link do YouTube"
+                autocomplete="off"
+              />
+
+              <button type="submit" class="aero-btn aero-btn--primary aero-btn--compact" title="Reproduzir link do YouTube">
+                Tocar
+              </button>
+
+              <!-- Alternador instantâneo entre Vídeo e Áudio (sem pausar!) -->
+              <div class="wmp-mode-switch" role="group" aria-label="Modo de reprodução">
+                <button
+                  id="wmp-mode-video"
+                  type="button"
+                  class="wmp-mode-btn wmp-mode-btn--active"
+                  data-wmp-mode="video"
+                  title="Exibir vídeo do YouTube"
+                >
+                  <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <rect x="1.5" y="3" width="13" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M6.5 5.6 L10.8 8 L6.5 10.4 Z" />
+                  </svg>
+                  <span>Vídeo</span>
+                </button>
+                <button
+                  id="wmp-mode-audio"
+                  type="button"
+                  class="wmp-mode-btn"
+                  data-wmp-mode="audio"
+                  title="Tocar somente o áudio com visualizador do Windows Media Player"
+                >
+                  <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6 12.2a1.8 1.8 0 1 1-1-1.6V4.2l7.5-1.6v7.4a1.8 1.8 0 1 1-1.2-1.7V4.6L6.2 5.7v6.5H6z" />
+                  </svg>
+                  <span>Áudio</span>
+                </button>
+              </div>
+
+              <button
+                id="wmp-list-toggle"
+                type="button"
+                class="aero-btn aero-btn--compact"
+                title="Mostrar ou ocultar lista de faixas recentes"
+              >
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                  <line x1="2.5" y1="4" x2="13.5" y2="4" />
+                  <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                  <line x1="2.5" y1="12" x2="10" y2="12" />
+                </svg>
+                <span class="hide-xs">Lista</span>
+              </button>
+            </form>
+
+            <!-- Palco central ("Em Execução") -->
+            <div class="wmp-stage">
+              <div class="wmp-stage-main">
+                <!-- Canvas de visualizador (Barras / Ondas Aero) -->
+                <canvas id="wmp-visualizer-canvas" class="wmp-canvas" aria-hidden="true"></canvas>
+
+                <!-- Container do YouTube: permanece montado no modo Áudio para não cortar o som -->
+                <div id="wmp-video-slot" class="wmp-video-slot wmp-video-slot--hidden">
+                  <div id="wmp-yt-host" class="wmp-yt-host"></div>
+                  <iframe
+                    id="wmp-fallback-iframe"
+                    class="wmp-fallback-iframe is-hidden"
+                    title="Player do YouTube"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+
+                <!-- Interface do modo SOMENTE ÁUDIO -->
+                <div id="wmp-audio-view" class="wmp-audio-view is-hidden">
+                  <div class="wmp-audio-header">
+                    <div class="wmp-audio-meta">
+                      <div id="wmp-audio-mini-thumb" class="wmp-audio-mini-thumb">
+                        <img id="wmp-audio-mini-img" src="" alt="" class="is-hidden" />
+                        <span id="wmp-audio-mini-fallback" class="icon-slot" data-icone="wmp" data-size="28"></span>
+                      </div>
+                      <div class="wmp-audio-titles">
+                        <span class="wmp-audio-badge">
+                          <span id="wmp-audio-dot" class="wmp-audio-dot"></span>
+                          <span id="wmp-audio-status-label">Somente Áudio</span>
+                        </span>
+                        <h3 id="wmp-audio-title" class="wmp-audio-title">Sem título</h3>
+                        <p id="wmp-audio-author" class="wmp-audio-author">YouTube</p>
+                      </div>
+                    </div>
+
+                    <div class="wmp-viz-switcher" role="group" aria-label="Estilo do visualizador">
+                      <button type="button" class="wmp-viz-btn is-active" data-viz="barras">Barras</button>
+                      <button type="button" class="wmp-viz-btn" data-viz="ondas">Ondas</button>
+                      <button type="button" class="wmp-viz-btn" data-viz="capa">Capa</button>
+                    </div>
+                  </div>
+
+                  <!-- Visualização central de Capa (acrílico brilhante estilo WMP 12) -->
+                  <div id="wmp-cover-center" class="wmp-cover-center is-hidden">
+                    <div id="wmp-cover-frame" class="wmp-cover-frame">
+                      <img id="wmp-cover-img" src="" alt="" class="is-hidden" />
+                      <span id="wmp-cover-fallback" class="icon-slot" data-icone="wmp" data-size="56"></span>
+                      <div class="wmp-cover-gloss" aria-hidden="true"></div>
+                    </div>
+                  </div>
+
+                  <div class="wmp-audio-hint">
+                    Clique em <strong>Vídeo</strong> acima para voltar à imagem sem pausar
+                  </div>
+                </div>
+
+                <!-- Tela inicial (antes de carregar um link) -->
+                <div id="wmp-idle-view" class="wmp-idle-view">
+                  <div class="wmp-idle-orb-wrap">
+                    <span class="icon-slot" data-icone="wmp" data-size="58"></span>
+                  </div>
+                  <h3 class="wmp-idle-title">Windows Media Player</h3>
+                  <p class="wmp-idle-desc">
+                    Cole ou arraste qualquer link do YouTube para reproduzir em modo
+                    <strong>Vídeo</strong> ou somente <strong>Áudio</strong>.
+                  </p>
+                  <div id="wmp-suggestions" class="wmp-suggestions"></div>
+                </div>
+
+                <!-- Aviso de erro amigável -->
+                <div id="wmp-error-view" class="wmp-error-view is-hidden">
+                  <div class="wmp-error-card">
+                    <p id="wmp-error-text" class="wmp-error-text"></p>
+                    <div class="wmp-error-actions">
+                      <a
+                        id="wmp-error-open-yt"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="aero-btn aero-btn--primary is-hidden"
+                      >
+                        Abrir no YouTube ↗
+                      </a>
+                      <button id="wmp-error-dismiss" type="button" class="aero-btn">Fechar aviso</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Overlay ao arrastar e soltar um link -->
+                <div id="wmp-drop-overlay" class="wmp-drop-overlay is-hidden">
+                  <span class="icon-slot" data-icone="wmp" data-size="42"></span>
+                  <p>Solte o link do YouTube aqui para reproduzir</p>
+                </div>
+              </div>
+
+              <!-- Painel lateral: Lista de faixas recentes -->
+              <aside id="wmp-playlist-panel" class="wmp-playlist-panel is-hidden" aria-label="Lista de faixas recentes">
+                <div class="wmp-playlist-header">
+                  <span id="wmp-playlist-count" class="wmp-playlist-title">Recentes (0)</span>
+                  <button id="wmp-playlist-clear" type="button" class="wmp-playlist-clear is-hidden" title="Limpar lista">
+                    Limpar
+                  </button>
+                </div>
+                <div id="wmp-playlist-items" class="wmp-playlist-items aero-glass-scroll"></div>
+              </aside>
+            </div>
+
+            <!-- Barra inferior de controles (estilo clássico WMP 12) -->
+            <div class="wmp-control-dock">
+              <div id="wmp-seek-track" class="wmp-seek-track" title="Barra de progresso">
+                <div id="wmp-seek-rail" class="wmp-seek-rail">
+                  <div id="wmp-seek-fill" class="wmp-seek-fill" style="width: 0%"></div>
+                  <div id="wmp-seek-thumb" class="wmp-seek-thumb is-hidden" style="left: 0%"></div>
+                </div>
+              </div>
+
+              <div class="wmp-transport-row">
+                <div class="wmp-time-box">
+                  <span id="wmp-time-current">00:00</span>
+                  <span id="wmp-time-duration" class="wmp-time-sep"> / --:--</span>
+                </div>
+
+                <div class="wmp-transport-cluster">
+                  <button id="wmp-btn-shuffle" type="button" class="wmp-icon-btn" title="Ativar ordem aleatória" aria-label="Aleatório">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 4.5h2.5c2 0 3.5 7 5.5 7H14" />
+                      <path d="M2 11.5h2.5c1.1 0 2-1.8 2.8-3.5M9.5 4.5H14" />
+                      <path d="M12 2.8 L14.2 4.5 L12 6.2 M12 9.8 L14.2 11.5 L12 13.2" />
+                    </svg>
+                  </button>
+
+                  <button id="wmp-btn-repeat" type="button" class="wmp-icon-btn" title="Repetir faixa atual" aria-label="Repetir">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 7.5V6a2 2 0 0 1 2-2h7.5" />
+                      <path d="M13 8.5V10a2 2 0 0 1-2 2H3.5" />
+                      <path d="M10.8 2.3 L13 4 L10.8 5.7 M5.2 10.3 L3 12 L5.2 13.7" />
+                    </svg>
+                  </button>
+
+                  <button id="wmp-btn-stop" type="button" class="wmp-icon-btn" disabled title="Parar" aria-label="Parar reprodução">
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
+                      <rect x="2" y="2" width="8" height="8" rx="1" />
+                    </svg>
+                  </button>
+
+                  <div class="wmp-pill-group">
+                    <button id="wmp-btn-prev" type="button" class="wmp-icon-btn wmp-icon-btn--sm" disabled title="Anterior" aria-label="Faixa anterior">
+                      <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor">
+                        <rect x="2" y="2.5" width="1.8" height="9" rx="0.4" />
+                        <path d="M11.8 2.6 L4.6 7 L11.8 11.4 Z" />
+                      </svg>
+                    </button>
+
+                    <!-- Botão Play/Pause circular azul brilhante do WMP 12 -->
+                    <button id="wmp-btn-play" type="button" class="wmp-play-orb" title="Reproduzir" aria-label="Reproduzir">
+                      <svg id="wmp-glyph-play" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="margin-left: 2px">
+                        <path d="M3.6 2.2 L13.4 8 L3.6 13.8 Z" />
+                      </svg>
+                      <svg id="wmp-glyph-pause" class="is-hidden" width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                        <rect x="3.5" y="2.5" width="3.2" height="11" rx="0.8" />
+                        <rect x="9.3" y="2.5" width="3.2" height="11" rx="0.8" />
+                      </svg>
+                    </button>
+
+                    <button id="wmp-btn-next" type="button" class="wmp-icon-btn wmp-icon-btn--sm" disabled title="Próximo" aria-label="Próxima faixa">
+                      <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor">
+                        <path d="M2.2 2.6 L9.4 7 L2.2 11.4 Z" />
+                        <rect x="10.2" y="2.5" width="1.8" height="9" rx="0.4" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <button id="wmp-btn-mute" type="button" class="wmp-icon-btn" title="Ativar mudo" aria-label="Alternar mudo">
+                    <span id="wmp-mute-icon"></span>
+                  </button>
+
+                  <input
+                    id="wmp-volume-slider"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="75"
+                    class="wmp-volume-slider hide-xs"
+                    title="Volume: 75%"
+                    aria-label="Volume do player"
+                  />
+                </div>
+
+                <div class="wmp-right-box">
+                  <a
+                    id="wmp-open-external"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="wmp-icon-btn is-hidden"
+                    title="Abrir este vídeo no YouTube"
+                    aria-label="Abrir este vídeo no YouTube"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 2.5h4.5V7" />
+                      <path d="M13.5 2.5 L7 9" />
+                      <path d="M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1H6.5" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escudo invisível para o iframe do YouTube não travar o arraste das janelas -->
+          <div class="aero-window-shield" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. JANELA: PERSONALIZAÇÃO (WALLPAPERS & COR DO VIDRO AERO)
+           ================================================================= -->
+      <section
+        id="window-personalize"
+        class="aero-window is-closed"
+        data-window-id="personalize"
+        data-min-width="390"
+        data-min-height="320"
+        role="dialog"
+        aria-label="Personalização"
+      >
+        <div class="aero-resize aero-resize--n" data-resize="n" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--s" data-resize="s" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--e" data-resize="e" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--w" data-resize="w" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--ne" data-resize="ne" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--nw" data-resize="nw" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--se" data-resize="se" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--sw" data-resize="sw" aria-hidden="true"></div>
+
+        <header class="aero-titlebar">
+          <div class="aero-titlebar-left">
+            <span class="icon-slot" data-icone="personalizar" data-size="16"></span>
+            <span class="aero-titlebar-text">Personalização — Aparência Aero</span>
+          </div>
+          <div class="aero-caption-controls">
+            <button type="button" class="aero-caption-btn aero-caption-btn--min" data-win-action="minimize" title="Minimizar" aria-label="Minimizar Personalização">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph"><rect x="1" y="6.5" width="8" height="2" fill="#ffffff" /></svg>
+            </button>
+            <button type="button" class="aero-caption-btn aero-caption-btn--max" data-win-action="maximize" title="Maximizar" aria-label="Maximizar Personalização">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph glyph-maximize">
+                <rect x="1.2" y="1.5" width="7.6" height="7" fill="none" stroke="#ffffff" stroke-width="1.3" />
+                <line x1="1.2" y1="2.9" x2="8.8" y2="2.9" stroke="#ffffff" stroke-width="1.1" />
+              </svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph glyph-restore">
+                <path d="M3 1.5h5.5V7H7" fill="none" stroke="#ffffff" stroke-width="1.2" />
+                <rect x="1.5" y="3.2" width="5.3" height="5.3" fill="none" stroke="#ffffff" stroke-width="1.25" />
+                <line x1="1.5" y1="4.4" x2="6.8" y2="4.4" stroke="#ffffff" stroke-width="1" />
+              </svg>
+            </button>
+            <button type="button" class="aero-caption-btn aero-caption-btn--close" data-win-action="close" title="Fechar" aria-label="Fechar Personalização">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph">
+                <path d="M1.8 1.8 L8.2 8.2 M8.2 1.8 L1.8 8.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="aero-window-body">
+          <div class="personalize-body">
+            <section class="personalize-section">
+              <h3 class="personalize-heading">Plano de Fundo da Área de Trabalho</h3>
+              <div id="wallpaper-grid" class="wallpaper-grid"></div>
+              <form id="custom-wallpaper-form" class="custom-wp-form">
+                <input
+                  id="custom-wallpaper-input"
+                  type="url"
+                  class="custom-wp-input"
+                  placeholder="Ou cole a URL de um wallpaper (https://prunbo.github.io/...)"
+                />
+                <button type="submit" class="aero-btn aero-btn--primary">Aplicar</button>
+              </form>
+            </section>
+
+            <section class="personalize-section">
+              <h3 class="personalize-heading">Cor do Vidro Aero (Janelas e Barra de Tarefas)</h3>
+              <div id="color-swatches" class="color-swatches"></div>
+              <label class="aero-checkbox-label">
+                <input id="aero-transparency-toggle" type="checkbox" checked />
+                <span>Habilitar transparência do vidro (Aero Glass)</span>
+              </label>
+            </section>
+
+            <div class="personalize-footer">
+              <button id="btn-reset-layout" type="button" class="aero-btn">Reorganizar janelas</button>
+              <div class="personalize-footer-right">
+                <button id="btn-reset-theme" type="button" class="aero-btn">Padrão Win7</button>
+                <button type="button" class="aero-btn aero-btn--primary" data-win-action="close">Concluir</button>
+              </div>
+            </div>
+          </div>
+          <div class="aero-window-shield" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. JANELA: GUIA RÁPIDO DE EDIÇÃO (HTML, CSS E JS PURO)
+           ================================================================= -->
+      <section
+        id="window-guide"
+        class="aero-window is-closed"
+        data-window-id="guide"
+        data-min-width="380"
+        data-min-height="280"
+        role="dialog"
+        aria-label="Como Personalizar"
+      >
+        <div class="aero-resize aero-resize--n" data-resize="n" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--s" data-resize="s" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--e" data-resize="e" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--w" data-resize="w" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--ne" data-resize="ne" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--nw" data-resize="nw" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--se" data-resize="se" aria-hidden="true"></div>
+        <div class="aero-resize aero-resize--sw" data-resize="sw" aria-hidden="true"></div>
+
+        <header class="aero-titlebar">
+          <div class="aero-titlebar-left">
+            <span class="icon-slot" data-icone="ajuda" data-size="16"></span>
+            <span class="aero-titlebar-text">Como Personalizar — prunbo.github.io</span>
+          </div>
+          <div class="aero-caption-controls">
+            <button type="button" class="aero-caption-btn aero-caption-btn--min" data-win-action="minimize" title="Minimizar" aria-label="Minimizar Guia">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph"><rect x="1" y="6.5" width="8" height="2" fill="#ffffff" /></svg>
+            </button>
+            <button type="button" class="aero-caption-btn aero-caption-btn--max" data-win-action="maximize" title="Maximizar" aria-label="Maximizar Guia">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph glyph-maximize">
+                <rect x="1.2" y="1.5" width="7.6" height="7" fill="none" stroke="#ffffff" stroke-width="1.3" />
+                <line x1="1.2" y1="2.9" x2="8.8" y2="2.9" stroke="#ffffff" stroke-width="1.1" />
+              </svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph glyph-restore">
+                <path d="M3 1.5h5.5V7H7" fill="none" stroke="#ffffff" stroke-width="1.2" />
+                <rect x="1.5" y="3.2" width="5.3" height="5.3" fill="none" stroke="#ffffff" stroke-width="1.25" />
+                <line x1="1.5" y1="4.4" x2="6.8" y2="4.4" stroke="#ffffff" stroke-width="1" />
+              </svg>
+            </button>
+            <button type="button" class="aero-caption-btn aero-caption-btn--close" data-win-action="close" title="Fechar" aria-label="Fechar Guia">
+              <svg width="10" height="10" viewBox="0 0 10 10" class="aero-caption-glyph">
+                <path d="M1.8 1.8 L8.2 8.2 M8.2 1.8 L1.8 8.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="aero-window-body">
+          <div class="guide-body">
+            <div class="guide-header">
+              <h3>Guia rápido — HTML, CSS e JavaScript puros</h3>
+              <p>Este site roda direto no GitHub Pages sem precisar instalar nada ou rodar build.</p>
+            </div>
+
+            <section class="guide-section">
+              <h4>1. Adicionar URLs favoritas direto no <code>index.html</code></h4>
+              <p>
+                Abra <code>index.html</code> e procure o comentário
+                <strong>SIDEBAR DIREITA DE URLS FAVORITAS</strong>. Basta copiar e colar uma tag
+                <code>&lt;a&gt;</code> dentro de qualquer <code>&lt;section class="fav-group"&gt;</code>:
+              </p>
+              <pre class="guide-code">&lt;a href="https://prunbo.github.io/meus-pdfs/"
+   data-icone="livro"
+   data-desc="Apostilas e e-books"&gt;
+  Meus PDFs
+&lt;/a&gt;</pre>
+              <p class="guide-note">
+                Ícones prontos: <code>imagem</code>, <code>livro</code>, <code>pasta</code>,
+                <code>github</code>, <code>youtube</code>, <code>musica</code>, <code>globo</code>,
+                <code>codigo</code>, <code>nuvem</code>, <code>documento</code>, <code>ferramenta</code>,
+                <code>estrela</code> — ou a URL direta de uma imagem/favicon!
+              </p>
+            </section>
+
+            <section class="guide-section">
+              <h4>2. Mudar wallpapers, cores e nota inicial (<code>script.js</code>)</h4>
+              <p>
+                No topo de <code>script.js</code>, o objeto <code>CONFIG</code> reúne a lista de
+                papéis de parede (coloque novas imagens em <code>images/</code>), a paleta de cores
+                do vidro Aero, os buscadores, a nota padrão do Bloco de Notas e as sugestões do YouTube.
+              </p>
+            </section>
+
+            <section class="guide-section">
+              <h4>3. Ajustar o visual Frutiger Aero (<code>style.css</code>)</h4>
+              <p>
+                Todas as cores, transparência, desfoque, altura da barra de tarefas e largura da
+                sidebar ficam nas variáveis CSS dentro de <code>:root</code> no início de
+                <code>style.css</code>.
+              </p>
+            </section>
+
+            <section class="guide-section">
+              <h4>4. Atalhos úteis</h4>
+              <ul class="guide-list">
+                <li>Clique no relógio de <strong>Brasília</strong> ou <strong>UTC</strong> para copiar o timestamp.</li>
+                <li>No Bloco de Notas, pressione <strong>F5</strong> para inserir hora/data e <strong>Ctrl+S</strong> para salvar.</li>
+                <li>No Media Player, cole (<strong>Ctrl+V</strong>) ou arraste qualquer link do YouTube e alterne entre <strong>Vídeo</strong> e <strong>Áudio</strong> sem pausar.</li>
+                <li>Clique com o <strong>botão direito</strong> no papel de parede para abrir o menu rápido.</li>
+              </ul>
+            </section>
+          </div>
+          <div class="aero-window-shield" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           8. SIDEBAR DIREITA DE URLS FAVORITAS — EDITE MANUALMENTE AQUI!
+           =================================================================
+           COMO ADICIONAR UM NOVO FAVORITO:
+             1. Copie uma linha <a ...>Nome</a> e cole dentro do grupo desejado.
+             2. Altere o href="..." para o endereço do site ou pasta.
+             3. (Opcional) data-icone="..." escolhe o ícone Aero:
+                imagem | livro | pasta | github | youtube | musica | globo
+                codigo | nuvem | documento | ferramenta | estrela
+                (Ou coloque a URL direta de um favicon/imagem PNG!)
+             4. (Opcional) data-desc="..." define o subtítulo curto do link.
+             5. (Opcional) target="_self" abre na mesma aba (padrão: nova aba).
+
+           COMO CRIAR UM NOVO GRUPO:
+             Crie outra <section class="fav-group" data-categoria="Nome do Grupo">
+             com seus links <a> dentro! O JavaScript estiliza e filtra tudo
+             automaticamente.
+           ================================================================= -->
+      <button
+        id="sidebar-reopen-tab"
+        type="button"
+        class="aero-sidebar-reopen-tab is-hidden"
+        title="Abrir sidebar de favoritos"
+        aria-label="Abrir sidebar de favoritos"
+      >
+        <span class="reopen-tab-inner">
+          <span class="icon-slot" data-icone="estrela" data-size="14"></span>
+          <span class="reopen-tab-arrow">«</span>
+        </span>
+      </button>
+
+      <aside id="favorites-sidebar" class="aero-sidebar" aria-label="Sidebar de URLs favoritas">
+        <div class="sidebar-header">
+          <div class="sidebar-header-top">
+            <div class="sidebar-title-wrap">
+              <span class="icon-slot" data-icone="estrela" data-size="18"></span>
+              <h2 class="sidebar-title">Favoritos</h2>
+              <span id="sidebar-count" class="sidebar-count">0</span>
+            </div>
+            <button
+              id="sidebar-collapse-btn"
+              type="button"
+              class="sidebar-collapse-btn"
+              title="Recolher sidebar"
+              aria-label="Recolher sidebar de favoritos"
+            >
+              »
+            </button>
+          </div>
+
+          <div class="sidebar-filter-wrap">
+            <input
+              id="sidebar-filter-input"
+              type="text"
+              class="sidebar-filter-input"
+              placeholder="Filtrar favoritos..."
+              aria-label="Filtrar favoritos"
+              autocomplete="off"
+            />
+            <button
+              id="sidebar-filter-clear"
+              type="button"
+              class="sidebar-filter-clear is-hidden"
+              title="Limpar filtro"
+              aria-label="Limpar filtro"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <nav id="favorites-nav" class="sidebar-nav aero-glass-scroll">
+          <!-- Grupo 1: Seu repositório prunbo.github.io -->
+          <section class="fav-group" data-categoria="Repositório">
+            <a href="https://prunbo.github.io/" data-icone="globo" data-desc="Página principal do repositório">prunbo.github.io</a>
+            <a href="https://prunbo.github.io/wallpapers/" data-icone="imagem" data-desc="Coleção de papéis de parede">Wallpapers</a>
+            <a href="https://prunbo.github.io/livros/" data-icone="livro" data-desc="Biblioteca de livros em PDF">Livros em PDF</a>
+            <a href="https://prunbo.github.io/arquivos/" data-icone="pasta" data-desc="Outros arquivos públicos">Arquivos Públicos</a>
+            <a href="https://github.com/prunbo/prunbo.github.io" data-icone="github" data-desc="Código-fonte no GitHub">Código do Repo</a>
+          </section>
+
+          <!-- Grupo 2: Uso diário (substitua ou adicione os seus!) -->
+          <section class="fav-group" data-categoria="Uso Diário">
+            <a href="https://github.com" data-icone="codigo" data-desc="Projetos e repositórios">GitHub</a>
+            <a href="https://www.youtube.com" data-icone="youtube" data-desc="Vídeos e trilhas sonoras">YouTube</a>
+            <a href="https://pt.wikipedia.org" data-icone="documento" data-desc="Enciclopédia livre">Wikipédia</a>
+          </section>
+
+          <!-- Grupo 3: Acervo e ferramentas -->
+          <section class="fav-group" data-categoria="Acervo &amp; Ferramentas">
+            <a href="https://archive.org" data-icone="nuvem" data-desc="Arquivo digital e PDFs">Internet Archive</a>
+            <a href="https://music.youtube.com" data-icone="musica" data-desc="Músicas e playlists">YouTube Music</a>
+            <a href="https://developer.mozilla.org/pt-BR/" data-icone="ferramenta" data-desc="Referência HTML, CSS e JS">MDN Web Docs</a>
+          </section>
+
+          <p id="sidebar-empty-msg" class="sidebar-empty-msg is-hidden"></p>
+        </nav>
+
+        <footer class="sidebar-footer">
+          <span class="sidebar-footer-site">prunbo.github.io</span>
+          <button
+            type="button"
+            class="sidebar-footer-btn"
+            data-open-window="guide"
+            title="Ver instruções de como editar os links no HTML"
+          >
+            Editar HTML
+          </button>
+        </footer>
+      </aside>
+
+      <!-- =================================================================
+           9. MENU DE CONTEXTO (BOTÃO DIREITO NO FUNDO DO DESKTOP)
+           ================================================================= -->
+      <div id="desktop-context-menu" class="aero-context-menu is-hidden" role="menu">
+        <button type="button" class="win7-dropdown-item" data-ctx-action="open-notepad">
+          <span class="ctx-item-inner">
+            <span class="icon-slot" data-icone="notepad" data-size="16"></span>
+            <span>Abrir Bloco de Notas</span>
+          </span>
+        </button>
+        <button type="button" class="win7-dropdown-item" data-ctx-action="open-wmp">
+          <span class="ctx-item-inner">
+            <span class="icon-slot" data-icone="wmp" data-size="16"></span>
+            <span>Abrir Windows Media Player</span>
+          </span>
+        </button>
+        <div class="win7-dropdown-sep"></div>
+        <button type="button" class="win7-dropdown-item" data-ctx-action="reset-layout">
+          <span class="ctx-item-indent">Reorganizar janelas</span>
+        </button>
+        <button type="button" class="win7-dropdown-item" data-ctx-action="toggle-sidebar">
+          <span id="ctx-sidebar-label" class="ctx-item-indent">Ocultar sidebar de favoritos</span>
+        </button>
+        <button type="button" class="win7-dropdown-item" data-ctx-action="next-wallpaper">
+          <span class="ctx-item-inner">
+            <span class="icon-slot" data-icone="imagem" data-size="16"></span>
+            <span>Próximo papel de parede</span>
+          </span>
+        </button>
+        <div class="win7-dropdown-sep"></div>
+        <button type="button" class="win7-dropdown-item" data-ctx-action="open-personalize">
+          <span class="ctx-item-inner">
+            <span class="icon-slot" data-icone="personalizar" data-size="16"></span>
+            <span>Personalizar...</span>
+          </span>
+        </button>
+        <button type="button" class="win7-dropdown-item" data-ctx-action="open-guide">
+          <span class="ctx-item-inner">
+            <span class="icon-slot" data-icone="ajuda" data-size="16"></span>
+            <span>Como editar no HTML...</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- =================================================================
+           10. MENU INICIAR DO WINDOWS 7 (DUAS COLUNAS)
+           ================================================================= -->
+      <div id="start-menu" class="aero-start-menu is-hidden" role="menu" aria-label="Menu Iniciar">
+        <div class="start-left-col">
+          <div id="start-default-list" class="start-list">
+            <button type="button" class="start-app-item" data-open-window="notepad">
+              <span class="icon-slot" data-icone="notepad" data-size="28"></span>
+              <span class="start-app-text">
+                <strong>Bloco de Notas</strong>
+                <small>Anotações salvas no navegador</small>
+              </span>
+            </button>
+
+            <button type="button" class="start-app-item" data-open-window="wmp">
+              <span class="icon-slot" data-icone="wmp" data-size="28"></span>
+              <span class="start-app-text">
+                <strong>Windows Media Player</strong>
+                <small>Vídeo e áudio do YouTube</small>
+              </span>
+            </button>
+
+            <button type="button" class="start-app-item" data-open-window="personalize">
+              <span class="icon-slot" data-icone="personalizar" data-size="28"></span>
+              <span class="start-app-text">
+                <span class="start-app-name">Personalização</span>
+                <small>Wallpaper e cor do vidro Aero</small>
+              </span>
+            </button>
+
+            <div class="start-sep"></div>
+
+            <a href="https://prunbo.github.io/wallpapers/" target="_blank" rel="noopener noreferrer" class="start-link-item">
+              <span class="icon-slot" data-icone="imagem" data-size="24"></span>
+              <span>Galeria de Wallpapers</span>
+            </a>
+
+            <a href="https://prunbo.github.io/livros/" target="_blank" rel="noopener noreferrer" class="start-link-item">
+              <span class="icon-slot" data-icone="livro" data-size="24"></span>
+              <span>Biblioteca de Livros (PDF)</span>
+            </a>
+
+            <a href="https://prunbo.github.io/arquivos/" target="_blank" rel="noopener noreferrer" class="start-link-item">
+              <span class="icon-slot" data-icone="pasta" data-size="24"></span>
+              <span>Arquivos Públicos</span>
+            </a>
+
+            <div class="start-sep"></div>
+
+            <button type="button" class="start-link-item" data-open-window="guide">
+              <span class="icon-slot" data-icone="ajuda" data-size="22"></span>
+              <span>Como Editar (Guia HTML)</span>
+            </button>
+          </div>
+
+          <div id="start-search-results" class="start-list is-hidden"></div>
+
+          <form id="start-search-form" class="start-search-box">
+            <input
+              id="start-search-input"
+              type="text"
+              class="start-search-input"
+              placeholder="Pesquisar favoritos ou web..."
+              autocomplete="off"
+            />
+          </form>
+        </div>
+
+        <div class="start-right-col">
+          <div class="start-avatar-frame" aria-hidden="true">
+            <div class="start-avatar-inner">
+              <span class="icon-slot" data-icone="globo" data-size="36"></span>
+            </div>
+          </div>
+
+          <div class="start-places">
+            <div class="start-user-header">
+              <div class="start-user-name">prunbo</div>
+              <div class="start-user-sub">prunbo.github.io</div>
+            </div>
+
+            <a href="https://prunbo.github.io/" target="_blank" rel="noopener noreferrer" class="start-place-link">Repositório</a>
+            <a href="https://prunbo.github.io/wallpapers/" target="_blank" rel="noopener noreferrer" class="start-place-link">Wallpapers</a>
+            <a href="https://prunbo.github.io/livros/" target="_blank" rel="noopener noreferrer" class="start-place-link">Livros em PDF</a>
+            <a href="https://github.com/prunbo/prunbo.github.io" target="_blank" rel="noopener noreferrer" class="start-place-link start-place-link--icon">
+              <span class="icon-slot" data-icone="github" data-size="15"></span>
+              <span>GitHub</span>
+            </a>
+
+            <div class="start-right-sep"></div>
+
+            <button type="button" class="start-place-link" data-open-window="personalize">Personalizar</button>
+            <button type="button" class="start-place-link" data-open-window="guide">Ajuda e Guia</button>
+          </div>
+
+          <button id="start-reset-layout" type="button" class="start-bottom-btn" title="Restaurar posição inicial das janelas">
+            Reorganizar janelas
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           11. CALENDÁRIO FLYOUT (ABRE AO CLICAR NO RELÓGIO DA BARRA)
+           ================================================================= -->
+      <div id="calendar-flyout" class="aero-calendar-flyout is-hidden" role="dialog" aria-label="Calendário e relógio">
+        <div class="calendar-inner">
+          <p id="cal-full-date" class="cal-full-date"></p>
+          <div class="cal-content">
+            <div class="cal-grid-col">
+              <div class="cal-nav-row">
+                <button id="cal-prev-month" type="button" class="cal-nav-btn" aria-label="Mês anterior">‹</button>
+                <button id="cal-month-label" type="button" class="cal-month-label" title="Voltar ao mês atual"></button>
+                <button id="cal-next-month" type="button" class="cal-nav-btn" aria-label="Próximo mês">›</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+              </div>
+              <div id="cal-days-grid" class="cal-days-grid"></div>
+            </div>
+
+            <div class="cal-clock-col">
+              <svg
+                id="analog-clock-flyout"
+                class="analog-clock-svg"
+                width="74"
+                height="74"
+                viewBox="0 0 80 80"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="acf-rim" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#eef7ff" />
+                    <stop offset="48%" stop-color="#8ab2d6" />
+                    <stop offset="100%" stop-color="#35587a" />
+                  </linearGradient>
+                  <radialGradient id="acf-face" cx="45%" cy="35%" r="68%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="72%" stop-color="#e3eef8" />
+                    <stop offset="100%" stop-color="#bed2e6" />
+                  </radialGradient>
+                  <linearGradient id="acf-shine" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <circle cx="40" cy="40" r="38" fill="url(#acf-rim)" stroke="rgba(8,22,40,0.65)" stroke-width="1.4" />
+                <circle cx="40" cy="40" r="33.5" fill="url(#acf-face)" stroke="#557799" stroke-width="1" />
+                <g class="analog-ticks"></g>
+                <line class="hand-hour" x1="40" y1="43" x2="40" y2="20" stroke="#102945" stroke-width="3.2" stroke-linecap="round" />
+                <line class="hand-minute" x1="40" y1="44" x2="40" y2="13" stroke="#1b4675" stroke-width="2.1" stroke-linecap="round" />
+                <line class="hand-second" x1="40" y1="46" x2="40" y2="11" stroke="#0f8be0" stroke-width="1.2" stroke-linecap="round" />
+                <circle cx="40" cy="40" r="2.6" fill="#0f2b4a" stroke="#ffffff" stroke-width="0.8" />
+                <ellipse cx="40" cy="24" rx="23" ry="12" fill="url(#acf-shine)" />
+              </svg>
+              <div class="cal-digital-stack">
+                <div id="cal-time-brt" class="cal-time-brt">--:--:--</div>
+                <div class="cal-time-caption">Brasília (BRT)</div>
+                <div id="cal-time-utc" class="cal-time-utc">--:--:--</div>
+                <div class="cal-time-caption">UTC</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           12. BARRA DE TAREFAS DO WINDOWS 7 (SUPERBAR)
+           ================================================================= -->
+      <footer class="aero-taskbar" role="toolbar" aria-label="Barra de tarefas">
+        <div class="taskbar-left">
+          <button
+            id="start-orb-btn"
+            type="button"
+            class="aero-start-orb"
+            title="Iniciar"
+            aria-label="Abrir Menu Iniciar"
+            aria-expanded="false"
+          >
+            <span class="icon-slot" data-icone="start" data-size="38"></span>
+          </button>
+
+          <a
+            href="https://prunbo.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="aero-taskbar-btn"
+            title="Abrir prunbo.github.io"
+            aria-label="Abrir prunbo.github.io"
+          >
+            <span class="icon-slot" data-icone="globo" data-size="25"></span>
+          </a>
+
+          <!-- Bloco de Notas -->
+          <div class="taskbar-item-wrap" data-tb-wrap="notepad">
+            <button type="button" class="aero-taskbar-btn" data-tb-window="notepad" title="Bloco de Notas" aria-label="Bloco de Notas">
+              <span class="icon-slot" data-icone="notepad" data-size="26"></span>
+            </button>
+            <div class="aero-taskbar-preview" data-tb-preview="notepad">
+              <div id="preview-np-title" class="preview-title">anotacoes.txt</div>
+              <div id="preview-np-snippet" class="preview-np-box" data-preview-focus="notepad">(vazio)</div>
+            </div>
+          </div>
+
+          <!-- Windows Media Player -->
+          <div class="taskbar-item-wrap" data-tb-wrap="wmp">
+            <button type="button" class="aero-taskbar-btn" data-tb-window="wmp" title="Windows Media Player" aria-label="Windows Media Player">
+              <span class="icon-slot" data-icone="wmp" data-size="26"></span>
+              <span id="tb-wmp-playing-bar" class="tb-playing-bar is-hidden"></span>
+            </button>
+            <div class="aero-taskbar-preview" data-tb-preview="wmp">
+              <div id="preview-wmp-title" class="preview-title">Windows Media Player</div>
+              <div class="preview-wmp-box" data-preview-focus="wmp">
+                <img id="preview-wmp-thumb" src="" alt="" class="preview-wmp-thumb is-hidden" />
+                <span id="preview-wmp-icon" class="icon-slot" data-icone="wmp" data-size="28"></span>
+                <div class="preview-wmp-meta">
+                  <div id="preview-wmp-name" class="preview-wmp-name">Pronto para reproduzir</div>
+                  <div id="preview-wmp-state" class="preview-wmp-state">Cole um link do YouTube</div>
+                </div>
+              </div>
+              <div id="preview-wmp-controls" class="preview-wmp-controls is-hidden">
+                <button id="preview-wmp-play-btn" type="button" class="preview-play-btn">▶ Reproduzir</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personalização -->
+          <div class="taskbar-item-wrap" data-tb-wrap="personalize">
+            <button type="button" class="aero-taskbar-btn" data-tb-window="personalize" title="Personalização" aria-label="Personalização">
+              <span class="icon-slot" data-icone="personalizar" data-size="25"></span>
+            </button>
+            <div class="aero-taskbar-preview" data-tb-preview="personalize">
+              <div class="preview-title">Personalização</div>
+              <div class="preview-simple" data-preview-focus="personalize">Clique para focar janela</div>
+            </div>
+          </div>
+
+          <!-- Como Personalizar -->
+          <div class="taskbar-item-wrap" data-tb-wrap="guide">
+            <button type="button" class="aero-taskbar-btn" data-tb-window="guide" title="Como Personalizar" aria-label="Como Personalizar">
+              <span class="icon-slot" data-icone="ajuda" data-size="24"></span>
+            </button>
+            <div class="aero-taskbar-preview" data-tb-preview="guide">
+              <div class="preview-title">Como Personalizar</div>
+              <div class="preview-simple" data-preview-focus="guide">Clique para focar janela</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bandeja do sistema à direita -->
+        <div class="taskbar-tray">
+          <button
+            id="tray-sidebar-btn"
+            type="button"
+            class="tray-icon-btn"
+            title="Ocultar sidebar de favoritos"
+            aria-label="Alternar sidebar de favoritos"
+          >
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+              <rect x="1.5" y="2.5" width="13" height="11" rx="1.2" />
+              <line x1="10.5" y1="2.5" x2="10.5" y2="13.5" />
+              <rect id="tray-sidebar-fill" x="10.9" y="2.9" width="3.2" height="10.2" fill="currentColor" opacity="0.45" stroke="none" />
+            </svg>
+          </button>
+
+          <div id="tray-network" class="tray-network" title="Conectado · Acesso à Internet">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="1.5" y="11" width="2.2" height="3" rx="0.3" />
+              <rect x="5" y="8.5" width="2.2" height="5.5" rx="0.3" />
+              <rect x="8.5" y="5.8" width="2.2" height="8.2" rx="0.3" />
+              <rect x="12" y="3" width="2.2" height="11" rx="0.3" />
+            </svg>
+          </div>
+
+          <button
+            id="tray-volume-btn"
+            type="button"
+            class="tray-icon-btn"
+            title="Áudio do Player: 75% (clique para silenciar)"
+            aria-label="Alternar mudo do Media Player"
+          >
+            <span id="tray-volume-icon"></span>
+          </button>
+
+          <button
+            id="tray-clock-btn"
+            type="button"
+            class="tray-clock-btn"
+            title="Horário de Brasília — Clique para abrir o calendário"
+          >
+            <span id="tray-time">--:--</span>
+            <span id="tray-date" class="tray-date">--/--/----</span>
+          </button>
+
+          <button
+            id="show-desktop-btn"
+            type="button"
+            class="aero-show-desktop"
+            title="Mostrar área de trabalho (Aero Peek)"
+            aria-label="Mostrar área de trabalho"
+          ></button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ===================================================================
+         JavaScript puro (sem frameworks).
+         Usamos <script defer> (e NÃO type="module") para que a página
+         funcione também abrindo o arquivo direto do computador (file://),
+         sem precisar de servidor local. Também funciona no GitHub Pages.
+         =================================================================== -->
+    <script src="./script.js" defer></script>
+  </body>
+</html>
