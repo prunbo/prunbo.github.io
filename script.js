@@ -33,18 +33,18 @@
     // Para adicionar uma imagem própria, coloque-a na pasta `images/` e liste abaixo.
     papeisDeParede: [
       {
-        id: 'aero-harmony',
-        nome: 'Aero Harmonia (Padrão)',
-        descricao: 'Ondas de luz azul e ciano com bolhas de vidro',
+        id: 'mac-knight',
+        nome: 'Mac Knight Verde',
+        descricao: 'Cavaleiro do Mac',
         tipo: 'imagem',
-        valor: './images/aero-harmony.jpg',
+        valor: './wallpapers/ancient-mac-vs-knight-7.png',
       },
       {
         id: 'aero-nature',
         nome: 'Aero Natureza',
-        descricao: 'Céu aberto, campo verde e lago cristalino',
+        descricao: 'Céu aberto, campo verde e paisagem estonteante',
         tipo: 'imagem',
-        valor: './images/aero-nature.jpg',
+        valor: './wallpapers/rpgfantasyknightandredhairgirl.png',
       },
       {
         id: 'aurora-esmeralda',
