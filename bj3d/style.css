@@ -1,0 +1,286 @@
+/* ============================================================
+   Calculadora de Impressão 3D — Tema Frutiger Aero
+   Céu azul, auroras, bolhas, gotas d'água, vidro fosco
+   brilhante e botões com gloss (estética 2004–2013).
+   ============================================================ */
+
+*{box-sizing:border-box}
+
+:root{
+  --deep:#0a3a52;        /* texto principal */
+  --muted:#3d6b8a;       /* texto secundário */
+  --aqua:#2ee6a8;
+  --aqua-dark:#0bbf8a;
+  --blue:#2f9df4;
+  --blue-dark:#1b7fd4;
+  --purple:#a78bfa;
+  --orange:#ffb454;
+  --pink:#f472b6;
+  --red:#ff6b6b;
+  --glass-border:rgba(255,255,255,.9);
+  --shadow:0 14px 34px rgba(10,80,120,.18);
+  --radius:20px;
+}
+
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  color:var(--deep);
+  background:linear-gradient(180deg,#5db9f2 0%,#8fd4fb 28%,#c9ecff 55%,#eaf9ff 78%,#f4fff4 100%);
+  min-height:100vh;
+  padding:28px 18px 90px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+::selection{background:rgba(46,230,168,.45)}
+
+/* ---------- Fundo decorativo ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+
+.aurora{position:absolute;border-radius:50%;filter:blur(55px);opacity:.55}
+.a1{width:560px;height:240px;left:-120px;top:-70px;transform:rotate(-16deg);
+  background:linear-gradient(90deg,#7ed957,#2ee6a8 60%,#4aa8ff)}
+.a2{width:520px;height:220px;right:-140px;top:8%;transform:rotate(14deg);
+  background:linear-gradient(90deg,#4aa8ff,#a78bfa)}
+.a3{width:640px;height:200px;left:30%;top:38%;transform:rotate(-8deg);
+  background:linear-gradient(90deg,#2ee6a8,#7ed957);opacity:.35}
+
+/* Brilho de lente (lens flare) */
+.flare{position:absolute;top:-90px;right:-70px;width:360px;height:360px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 0 12%,rgba(255,255,255,.45) 26%,rgba(255,255,255,0) 62%),
+    radial-gradient(circle at 38% 34%,rgba(255,255,255,.85),rgba(255,255,255,0) 45%)}
+.flare.f2{top:auto;right:auto;left:12%;bottom:24%;width:120px;height:120px;opacity:.5}
+
+/* Bolhas subindo */
+.bubbles{position:absolute;inset:0}
+.bubble{
+  position:absolute;bottom:-60px;left:var(--x);
+  width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 12%,rgba(255,255,255,.25) 38%,rgba(160,220,255,.18) 62%,rgba(255,255,255,.45) 100%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset -3px -4px 8px rgba(90,180,230,.35),0 2px 6px rgba(60,140,200,.15);
+  animation:rise var(--d) linear var(--delay) infinite;
+  opacity:0;
+}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  8%{opacity:.95}
+  50%{transform:translateY(-55vh) translateX(14px)}
+  92%{opacity:.9}
+  100%{transform:translateY(-112vh) translateX(-8px);opacity:0}
+}
+
+/* Grama na base */
+.grass{position:absolute;left:0;right:0;bottom:0;width:100%;height:200px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+
+header{margin-bottom:22px;text-align:center}
+h1{
+  font-size:2rem;margin:0 0 6px;letter-spacing:-.02em;color:var(--deep);
+  text-shadow:0 1px 0 rgba(255,255,255,.75),0 2px 10px rgba(10,80,120,.15);
+}
+h1 span{color:var(--aqua-dark)}
+header p{margin:0;color:var(--muted);font-size:.95rem;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:18px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+/* ---------- Cartões de vidro ---------- */
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.55));
+  -webkit-backdrop-filter:blur(12px) saturate(1.5);
+  backdrop-filter:blur(12px) saturate(1.5);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(120,180,220,.15);
+}
+/* Brilho superior do vidro */
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:52%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0));
+  border-radius:var(--radius) var(--radius) 50% 50%/var(--radius) var(--radius) 26px 26px;
+}
+.card > *{position:relative;z-index:1}
+.card + .card{margin-top:18px}
+
+.col-results{position:sticky;top:20px}
+@media (max-width:900px){.col-results{position:static}}
+
+h2{
+  font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;
+  color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:8px;font-weight:700;
+}
+/* Bolinha "gota d'água" dos títulos */
+.dot{
+  width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#fff 0 22%,var(--aqua) 55%,var(--aqua-dark));
+  box-shadow:0 0 8px rgba(46,230,168,.8),inset 0 -1px 2px rgba(0,0,0,.15);
+}
+.dot.blue{
+  background:radial-gradient(circle at 32% 30%,#fff 0 22%,var(--blue) 55%,var(--blue-dark));
+  box-shadow:0 0 8px rgba(47,157,244,.8),inset 0 -1px 2px rgba(0,0,0,.15);
+}
+
+/* ---------- Campos ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.grid2:last-child{margin-bottom:0}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field > span{
+  font-size:.7rem;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.06em;font-weight:700;
+}
+
+input[type=number]{
+  width:100%;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(238,250,255,.92));
+  border:1px solid rgba(110,175,220,.65);
+  border-radius:12px;
+  padding:10px 12px;color:var(--deep);font-size:.95rem;font-family:inherit;
+  font-variant-numeric:tabular-nums;outline:none;
+  box-shadow:inset 0 2px 6px rgba(10,80,120,.12),0 1px 0 rgba(255,255,255,.85);
+  transition:border-color .15s,box-shadow .15s;
+}
+input[type=number]:focus{
+  border-color:var(--blue);
+  box-shadow:inset 0 2px 6px rgba(10,80,120,.10),0 0 0 3px rgba(47,157,244,.28);
+}
+
+/* ---------- Seletor de modo (markup/margem) ---------- */
+.seg{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{
+  flex:1;min-width:150px;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(210,238,255,.9));
+  border:1px solid rgba(110,175,220,.65);color:var(--muted);
+  padding:10px;border-radius:12px;cursor:pointer;
+  font-size:.8rem;font-weight:700;transition:.15s;font-family:inherit;
+  box-shadow:0 2px 8px rgba(10,80,120,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.seg button:hover{color:var(--deep);border-color:var(--blue)}
+.seg button.active{
+  background:linear-gradient(180deg,#8ff5d2,#2ee6a8 55%,#0bbf8a);
+  border-color:rgba(255,255,255,.9);color:#04382a;
+  box-shadow:0 4px 14px rgba(11,191,138,.4),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+/* ---------- Resultado ---------- */
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,rgba(46,230,168,.4),rgba(74,168,255,.35));
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:18px;padding:18px 16px;margin-bottom:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 18px rgba(255,255,255,.25),0 10px 24px rgba(20,120,200,.22);
+}
+.hero::before{ /* brilho de água no topo */
+  content:"";position:absolute;inset:0 0 auto 0;height:55%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));
+}
+.hero > *:not(.drop){position:relative;z-index:1}
+
+/* Gotas d'água decorativas */
+.drop{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,.25) 45%,rgba(160,220,255,.2) 70%,rgba(255,255,255,.5));
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset -2px -3px 5px rgba(90,180,230,.3);
+}
+
+.hero-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:#0a4a63;font-weight:700}
+.hero-value{
+  font-size:2.3rem;font-weight:800;letter-spacing:-.03em;margin:6px 0 10px;
+  color:#06314a;line-height:1.1;
+  text-shadow:0 1px 0 rgba(255,255,255,.85),0 3px 12px rgba(10,80,120,.2);
+}
+
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{
+  font-size:.75rem;padding:5px 12px;border-radius:999px;font-weight:700;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(220,242,255,.85));
+  border:1px solid rgba(255,255,255,.95);color:var(--muted);
+  box-shadow:0 2px 6px rgba(10,80,120,.15),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.chip.good{color:#067a52;background:linear-gradient(180deg,#c9fbe9,#8ff5d2)}
+.chip.bad{color:#b3261e;background:linear-gradient(180deg,#ffe1e1,#ffc9c9)}
+
+/* Barra de composição */
+.bar{
+  display:flex;height:14px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 2px 5px rgba(10,80,120,.18);margin-bottom:12px;
+}
+.bseg{height:100%;transition:width .25s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+
+.legend{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:7px}
+.legend li{display:flex;align-items:center;gap:8px;font-size:.82rem}
+.legend .sw{
+  width:10px;height:10px;border-radius:4px;flex:0 0 auto;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 1px 2px rgba(10,80,120,.25);
+}
+.legend .nm{flex:1;color:#155a7d}
+.legend .vl{font-variant-numeric:tabular-nums;color:var(--deep);font-weight:700}
+.legend .pc{width:50px;text-align:right;font-variant-numeric:tabular-nums;font-size:.74rem;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(226,246,255,.85));
+  border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:10px 12px;
+  box-shadow:0 3px 10px rgba(10,80,120,.12),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.stat span{
+  display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:700;margin-bottom:4px;
+}
+.stat strong{font-size:.98rem;font-variant-numeric:tabular-nums;color:var(--deep)}
+
+/* ---------- Botões com gloss ---------- */
+.actions{display:flex;gap:10px;margin-top:16px}
+
+.btn{
+  position:relative;overflow:hidden;flex:1;padding:11px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(180deg,#cfeeff,#8fd4fb 48%,#4aa8ff);
+  color:#06314a;font-weight:700;font-size:.84rem;cursor:pointer;
+  font-family:inherit;transition:filter .15s,transform .1s;
+  box-shadow:0 4px 14px rgba(20,120,200,.35),inset 0 1px 0 rgba(255,255,255,.95);
+}
+/* Gloss clássico do Aero: metade superior branca e translúcida */
+.btn::before{
+  content:"";position:absolute;left:3px;right:3px;top:2px;height:48%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 60%,rgba(255,255,255,0));
+  border-radius:999px 999px 50% 50%/999px 999px 14px 14px;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.seg button:focus-visible{outline:3px solid rgba(47,157,244,.6);outline-offset:2px}
+
+.btn.primary{
+  background:linear-gradient(180deg,#a5f7dc,#2ee6a8 48%,#0bbf8a);color:#04382a;
+  box-shadow:0 4px 16px rgba(11,191,138,.45),inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+/* Botão final: copiar apenas o valor para pagamento */
+.btn.pay{
+  width:100%;margin-top:10px;padding:13px;
+  background:linear-gradient(180deg,#ffe9a8,#ffb454 48%,#ff8a3d);
+  color:#5a2d00;font-size:.9rem;
+  box-shadow:0 5px 18px rgba(255,150,50,.45),inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+footer{
+  text-align:center;color:#0a4a63;font-size:.78rem;margin-top:28px;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);font-weight:600;
+}
+
+/* ---------- Acessibilidade / movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+  .bubble{animation:none;opacity:.5}
+}

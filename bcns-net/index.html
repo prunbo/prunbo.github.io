@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Arquivo de Jogos — Catálogo Frutiger Aero</title>
+    <meta name="description" content="Catálogo pessoal de jogos clássicos e nostálgicos com estética Frutiger Aero / Web 2.0 dos anos 2000, pronto para hospedagem no GitHub Pages.">
+    <meta name="theme-color" content="#0d1f0d">
+
+    <!-- Favicon embutido (orbe brilhante estilo Aero) para evitar erro 404 no GitHub Pages -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='80%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23b5ff5c'/%3E%3Cstop offset='45%25' stop-color='%232e8f35'/%3E%3Cstop offset='100%25' stop-color='%230c2918'/%3E%3C/radialGradient%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='29' fill='url(%23g)' stroke='%238ce645' stroke-width='2.5'/%3E%3Crect x='19' y='20' width='11' height='10' rx='2' fill='%23ffffff' fill-opacity='0.9'/%3E%3Crect x='34' y='20' width='11' height='10' rx='2' fill='%23b8ff6b' fill-opacity='0.9'/%3E%3Crect x='19' y='34' width='11' height='10' rx='2' fill='%2372f0ff' fill-opacity='0.88'/%3E%3Crect x='34' y='34' width='11' height='10' rx='2' fill='%23e8ffcf' fill-opacity='0.9'/%3E%3Cellipse cx='32' cy='16' rx='20' ry='10' fill='url(%23s)'/%3E%3C/svg%3E">
+
+    <!-- Folha de estilos externa (visual Frutiger Aero / Web 2.0) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="topo">
+
+    <!-- Efeito de aurora sutil ao fundo -->
+    <div class="vista-aurora-bg" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         CONTÊINER PRINCIPAL (1050px / AERO GLASS)
+         ========================================================= -->
+    <div class="archive-container">
+
+        <!-- CABEÇALHO SUPERIOR GLOSSY -->
+        <header class="site-header">
+            <div class="header-brand">
+                <!-- Ícone estilo Orbe / Janela brilhante -->
+                <a href="#topo" class="aero-orb" aria-label="Meu Arquivo de Jogos - Início">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="7" y="8" width="15" height="14" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+                        <rect x="26" y="8" width="15" height="14" rx="3" fill="#b8ff5c" fill-opacity="0.94"/>
+                        <rect x="7" y="26" width="15" height="14" rx="3" fill="#6bf2ff" fill-opacity="0.92"/>
+                        <rect x="26" y="26" width="15" height="14" rx="3" fill="#e9ffd2" fill-opacity="0.94"/>
+                        <path d="M11 13h7M14.5 9.5v7" stroke="#186026" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="33.5" cy="33" r="2.6" fill="#186026"/>
+                    </svg>
+                </a>
+
+                <div class="header-titles">
+                    <h1>Meu Arquivo de Jogos</h1>
+                    <p class="header-subtitle">
+                        Acervo pessoal de títulos clássicos, demos e experiências da era <span class="highlight">Web 2.0 • 2004–2013</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="vista-search">
+                    <input type="search" id="searchInput" placeholder="Buscar jogo, gênero ou ano..." aria-label="Buscar jogos no catálogo">
+                    <svg class="vista-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <div class="header-status-pill">
+                    <span class="status-led" aria-hidden="true"></span>
+                    <span>Acervo Online • <strong id="headerTotalCount">4</strong> jogos</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- CORPO EM DUAS COLUNAS -->
+        <div class="layout-body">
+
+            <!-- Botão exibido apenas no celular/tablet para abrir a barra lateral -->
+            <button type="button" class="mobile-sidebar-toggle" id="mobileSidebarToggle" aria-expanded="false" aria-controls="sidebarMenu">
+                ☰ Navegação, Gêneros e Extras
+            </button>
+
+            <!-- =====================================================
+                 BARRA LATERAL ESQUERDA (220px)
+                 ===================================================== -->
+            <aside class="sidebar" id="sidebarMenu" aria-label="Menu lateral do catálogo">
+
+                <!-- Caixa 1: Navegação -->
+                <section class="sidebar-box">
+                    <h2 class="sidebar-box-header">Navegação</h2>
+                    <ul class="sidebar-list">
+                        <li>
+                            <a href="#topo" class="vista-nav-btn" data-action="show-all">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#8ce645" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+                                <span class="btn-label">Página Inicial</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#destaque" class="vista-nav-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#6bf2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+                                <span class="btn-label">Destaque do Acervo</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#catalogo" class="vista-nav-btn" data-action="show-all">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#a6ff66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1" fill="#a6ff66"/><circle cx="17.5" cy="13" r="1" fill="#a6ff66"/></svg>
+                                <span class="btn-label">Catálogo Completo</span>
+                            </a>
+                        </li>
+                        <li>
+                            <button type="button" class="vista-nav-btn" id="filterFavoritesBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#ffe85e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                <span class="btn-label">Meus Favoritos</span>
+                                <span class="nav-count" id="favCountBadge">0</span>
+                            </button>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Caixa 2: Gêneros (filtra automaticamente os cards estáticos via data-genre) -->
+                <section class="sidebar-box">
+                    <h2 class="sidebar-box-header">Gêneros</h2>
+                    <ul class="sidebar-list" id="genreList">
+                        <li>
+                            <button type="button" class="vista-nav-btn is-active" data-genre-filter="all">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#8ce645" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                                <span class="btn-label">Todos os Jogos</span>
+                                <span class="nav-count" data-count-for="all">4</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="vista-nav-btn" data-genre-filter="aventura">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#5af0ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                <span class="btn-label">Aventura</span>
+                                <span class="nav-count" data-count-for="aventura">1</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="vista-nav-btn" data-genre-filter="acao">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#6ec7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span class="btn-label">Ação</span>
+                                <span class="nav-count" data-count-for="acao">1</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="vista-nav-btn" data-genre-filter="corrida">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#c8f754" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M5 16h14"/></svg>
+                                <span class="btn-label">Corrida</span>
+                                <span class="nav-count" data-count-for="corrida">1</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="vista-nav-btn" data-genre-filter="rpg">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#63f59d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <span class="btn-label">RPG</span>
+                                <span class="nav-count" data-count-for="rpg">1</span>
+                            </button>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Caixa 3: Extras -->
+                <section class="sidebar-box">
+                    <h2 class="sidebar-box-header">Extras</h2>
+                    <ul class="sidebar-list">
+                        <li>
+                            <button type="button" class="vista-nav-btn" data-open-modal="modalGuide">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#8ce645" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                                <span class="btn-label">Como Adicionar Jogos</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="vista-nav-btn" id="toggleViewBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#6bf2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                <span class="btn-label" id="toggleViewLabel">Modo Lista</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="vista-nav-btn" data-open-modal="modalAbout">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#d8f7d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span class="btn-label">Sobre o Arquivo</span>
+                            </button>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Caixa 4: Informações rápidas do acervo -->
+                <section class="sidebar-box">
+                    <h2 class="sidebar-box-header">Status do Acervo</h2>
+                    <div class="sidebar-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Total de títulos:</span>
+                            <span class="stat-value" id="statTotalGames">4</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Gêneros ativos:</span>
+                            <span class="stat-value" id="statTotalGenres">4</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Formato:</span>
+                            <span class="stat-value">HTML Estático</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Hospedagem:</span>
+                            <span class="stat-value">GitHub Pages</span>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+
+            <!-- =====================================================
+                 ÁREA PRINCIPAL DE CONTEÚDO (DIREITA)
+                 ===================================================== -->
+            <main class="main-content">
+
+                <!-- Cabeçalho de seção com barra metálica escura e título centralizado -->
+                <div class="section-bar" id="destaque">
+                    <h2>Catálogo em Destaque &amp; Coleção de Jogos</h2>
+                </div>
+
+                <!-- Banner promocional / destaque com borda brilhante -->
+                <section class="promo-banner" aria-label="Banner de destaque">
+                    <div class="promo-content">
+                        <span class="promo-badge">✦ Coleção Especial • Era Aero</span>
+                        <h3>Bem-vindo ao Meu Arquivo de Jogos</h3>
+                        <p>
+                            Uma estante digital inspirada no brilho translúcido dos anos 2000 para organizar seus jogos favoritos, links de download e clássicos inesquecíveis.
+                        </p>
+                        <div class="promo-actions">
+                            <a href="#catalogo" class="aqua-btn">
+                                <span class="btn-icon" aria-hidden="true">▶</span> Explorar Jogos
+                            </a>
+                            <button type="button" class="aqua-btn aqua-btn-blue" data-open-modal="modalGuide">
+                                <span class="btn-icon" aria-hidden="true">✚</span> Guia de Edição HTML
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bolhas de vidro decorativas -->
+                    <div class="banner-bubbles" aria-hidden="true">
+                        <span class="bubble bubble-1"></span>
+                        <span class="bubble bubble-2"></span>
+                        <span class="bubble bubble-3"></span>
+                    </div>
+                </section>
+
+                <!-- Barra de controle do catálogo -->
+                <div class="catalog-toolbar" id="catalogo">
+                    <div class="toolbar-info">
+                        <span>Exibindo: <strong id="activeFilterTitle">Todos os Jogos</strong> (<span id="visibleCount">4</span>)</span>
+                        <button type="button" class="reset-filter-btn" id="resetFilterBtn">✕ Limpar filtro</button>
+                    </div>
+                    <div class="toolbar-controls">
+                        <label for="sortSelect">Ordenar:</label>
+                        <select id="sortSelect" class="vista-select">
+                            <option value="default">Ordem do HTML</option>
+                            <option value="title-asc">Título (A–Z)</option>
+                            <option value="year-desc">Ano (Mais novo)</option>
+                            <option value="year-asc">Ano (Mais antigo)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- =================================================
+                     GRADE DE CARDS DE JOGOS (HTML PURO E ESTÁTICO)
+                     =================================================
+                     COMO ADICIONAR UM NOVO JOGO:
+                     1. Copie qualquer bloco inteiro entre:
+                        "INÍCIO DO CARD DO JOGO" e "FIM DO CARD DO JOGO".
+                     2. Cole logo abaixo do último card dentro de <div class="games-grid">.
+                     3. Edite:
+                        - data-genre: gênero em minúsculas (ex: aventura, acao, corrida, rpg, puzzle)
+                        - data-year: ano de lançamento (ex: 2008)
+                        - src da <img>: link da capa ou arquivo local (ex: imagens/capa.jpg)
+                        - game-tag, game-platform, game-title, game-desc e o href do botão.
+                     Os contadores e filtros da barra lateral atualizam sozinhos!
+                ================================================== -->
+                <div class="games-grid" id="gamesGrid">
+
+                    <!-- INÍCIO DO CARD DO JOGO -->
+                    <div class="game-card" data-genre="aventura" data-year="2008">
+                        <div class="game-cover">
+                            <img src="https://progameguides.com/wp-content/uploads/2026/12/RELL-Seas-Release-Date-Countdown.jpg?w=900" alt="Capa do jogo Aero Islands: Horizonte Azul" loading="lazy">
+                        </div>
+                        <div class="game-body">
+                            <div class="game-meta">
+                                <span class="game-tag">Aventura • 2008</span>
+                                <span class="game-platform">PC</span>
+                            </div>
+                            <h3 class="game-title">Bounty Break</h3>
+                            <p class="game-desc">
+                                Lute contra piratas e aumente o máximo sua recompensa, use armas e poderes ao seu dispor.
+                            </p>
+                            <div class="game-actions">
+                                <a href="games/bounty-break/index.html" class="aqua-btn" target="_blank" rel="noopener noreferrer">
+                                    <span class="btn-icon" aria-hidden="true">▶</span> Jogar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIM DO CARD DO JOGO -->
+                    <!-- INÍCIO DO CARD DO JOGO -->
+                    <div class="game-card" data-genre="aventura" data-year="2008">
+                        <div class="game-cover">
+                            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.ytimg.com%2Fvi%2FbpQZMXrQ8Ko%2Fmaxresdefault.jpg&f=1&nofb=1&ipt=41351ee1912295ef1fd8484c06b5f5821c9c0bbfc0cdd18acf81fff1c93fb0d4&ipo=images" alt="Capa do jogo Aero Islands: Horizonte Azul" loading="lazy">
+                        </div>
+                        <div class="game-body">
+                            <div class="game-meta">
+                                <span class="game-tag">Aventura • 2008</span>
+                                <span class="game-platform">PC</span>
+                            </div>
+                            <h3 class="game-title">Bloons TD 7</h3>
+                            <p class="game-desc">
+                                Estoure balões com um exército de macacos nessa nova aventura de tower defense.
+                            </p>
+                            <div class="game-actions">
+                                <a href="games/bloons-td-6/index.html" class="aqua-btn" target="_blank" rel="noopener noreferrer">
+                                    <span class="btn-icon" aria-hidden="true">▶</span> Jogar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIM DO CARD DO JOGO -->
+
+                </div>
+
+                <!-- Estado vazio exibido caso a busca ou favoritos não retornem cards -->
+                <div class="empty-state" id="emptyState">
+                    <h3>Nenhum jogo encontrado</h3>
+                    <p id="emptyStateMsg">Não há títulos correspondentes ao filtro ou termo de pesquisa atual.</p>
+                    <button type="button" class="aqua-btn" id="emptyResetBtn">Mostrar Todos os Jogos</button>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- RODAPÉ ESTILO WEB 2.0 -->
+        <footer class="site-footer">
+            <div class="footer-text">
+                <p><strong>Meu Arquivo de Jogos</strong> © 2026 • Visual inspirado em <em>The Frutiger Aero Archive</em> &amp; Windows Vista.</p>
+                <p>Catálogo estático em <code>index.html</code>, <code>css/style.css</code> e <code>js/script.js</code>, pronto para publicar no GitHub Pages.</p>
+            </div>
+            <div class="web2-badges" aria-label="Selos do site">
+                <span class="web2-badge"><span>●</span> HTML5 PURO</span>
+                <span class="web2-badge"><span>◆</span> AERO GLASS</span>
+                <span class="web2-badge"><span>▲</span> GITHUB PAGES</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- =========================================================
+         MODAIS ESTILO JANELA WINDOWS VISTA (GUIA, SOBRE E DEMO)
+         ========================================================= -->
+
+    <!-- Modal 1: Como Adicionar Jogos + GitHub Pages -->
+    <div class="aero-modal-backdrop" id="modalGuide" role="dialog" aria-modal="true" aria-labelledby="modalGuideTitle">
+        <div class="aero-window">
+            <div class="aero-window-titlebar">
+                <h3 class="aero-window-title" id="modalGuideTitle">Como Adicionar Jogos &amp; Publicar no GitHub Pages</h3>
+                <button type="button" class="vista-close-btn" data-close-modal aria-label="Fechar janela">×</button>
+            </div>
+            <div class="aero-window-body">
+                <h4>1. Copie e cole um novo card no HTML</h4>
+                <p>Abra o arquivo <code>index.html</code> no seu editor (ou direto no GitHub), localize <code>&lt;div class="games-grid" id="gamesGrid"&gt;</code> e cole o modelo abaixo:</p>
+
+                <div class="code-snippet-wrap">
+                    <pre class="code-snippet" id="cardTemplateCode">&lt;!-- INÍCIO DO CARD DO JOGO --&gt;
+&lt;div class="game-card" data-genre="aventura" data-year="2008"&gt;
+    &lt;div class="game-cover"&gt;
+        &lt;img src="https://exemplo.com/capa-do-jogo.jpg" alt="Capa do jogo Nome do Jogo" loading="lazy"&gt;
+    &lt;/div&gt;
+    &lt;div class="game-body"&gt;
+        &lt;div class="game-meta"&gt;
+            &lt;span class="game-tag"&gt;Aventura • 2008&lt;/span&gt;
+            &lt;span class="game-platform"&gt;PC / Web&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h3 class="game-title"&gt;Nome do Jogo&lt;/h3&gt;
+        &lt;p class="game-desc"&gt;
+            Escreva aqui uma breve descrição sobre a história, estilo ou detalhes do jogo.
+        &lt;/p&gt;
+        &lt;div class="game-actions"&gt;
+            &lt;a href="https://exemplo.com/link-do-jogo" class="aqua-btn" target="_blank" rel="noopener noreferrer"&gt;
+                &lt;span class="btn-icon" aria-hidden="true"&gt;▶&lt;/span&gt; Jogar / Baixar
+            &lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- FIM DO CARD DO JOGO --&gt;</pre>
+                </div>
+
+                <div class="modal-actions modal-actions-start">
+                    <button type="button" class="aqua-btn" id="copyTemplateBtn">Copiar Modelo HTML</button>
+                </div>
+
+                <h4>2. Dicas úteis para o catálogo</h4>
+                <ul>
+                    <li><strong>Novos gêneros:</strong> se você criar um card com um gênero novo (ex.: <code>data-genre="puzzle"</code>), a barra lateral detecta e cria o botão de filtro automaticamente.</li>
+                    <li><strong>Imagens locais:</strong> você pode criar uma pasta <code>capas/</code> no repositório e usar <code>src="capas/meu-jogo.jpg"</code>.</li>
+                    <li><strong>Links reais:</strong> basta trocar o <code>href</code> do botão pelo link do jogo ou arquivo para download.</li>
+                </ul>
+
+                <h4>3. Como hospedar no GitHub Pages</h4>
+                <ol>
+                    <li>Crie um repositório público no GitHub e envie este arquivo com o nome <strong><code>index.html</code></strong>.</li>
+                    <li>Acesse <strong>Settings → Pages</strong> no menu do repositório.</li>
+                    <li>Em <strong>Source</strong>, selecione <em>Deploy from a branch</em>, escolha a branch <strong>main</strong> e a pasta <strong>/ (root)</strong>, depois clique em <strong>Save</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Sobre o Arquivo -->
+    <div class="aero-modal-backdrop" id="modalAbout" role="dialog" aria-modal="true" aria-labelledby="modalAboutTitle">
+        <div class="aero-window">
+            <div class="aero-window-titlebar">
+                <h3 class="aero-window-title" id="modalAboutTitle">Sobre — Meu Arquivo de Jogos</h3>
+                <button type="button" class="vista-close-btn" data-close-modal aria-label="Fechar janela">×</button>
+            </div>
+            <div class="aero-window-body">
+                <h4>Estética Frutiger Aero &amp; Web 2.0</h4>
+                <p>
+                    Esta página recria a linguagem visual clássica da segunda metade dos anos 2000: superfícies de vidro translúcido (Aero Glass), reflexos brilhantes, bordas duplas luminosas, botões 3D estilo Aqua/Vista e tons profundos de verde-floresta com destaques verde-limão.
+                </p>
+                <h4>100% Estático e Fácil de Manter</h4>
+                <p>
+                    Projeto organizado em três arquivos: <strong>HTML</strong> (<code>index.html</code>) com a estrutura e os cards dos jogos, <strong>CSS</strong> (<code>css/style.css</code>) com todo o visual, e <strong>JavaScript</strong> (<code>js/script.js</code>) com a interatividade — busca, filtro por gênero, ordenação e favoritos (salvos localmente no navegador). Sem frameworks nem dependências externas.
+                </p>
+                <div class="modal-actions">
+                    <button type="button" class="aqua-btn" data-close-modal>Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Pré-visualização de link de exemplo -->
+    <div class="aero-modal-backdrop" id="modalDemo" role="dialog" aria-modal="true" aria-labelledby="modalDemoTitle">
+        <div class="aero-window">
+            <div class="aero-window-titlebar">
+                <h3 class="aero-window-title" id="modalDemoTitle">Detalhes do Jogo (Exemplo)</h3>
+                <button type="button" class="vista-close-btn" data-close-modal aria-label="Fechar janela">×</button>
+            </div>
+            <div class="aero-window-body">
+                <img id="demoModalImg" class="modal-demo-cover" src="" alt="">
+                <div class="game-meta game-meta-demo">
+                    <span class="game-tag" id="demoModalTag">Gênero • Ano</span>
+                </div>
+                <h4 id="demoModalGameTitle" class="demo-game-title">Título do Jogo</h4>
+                <p id="demoModalDesc"></p>
+                <div class="modal-note">
+                    <strong>Dica de edição:</strong> este botão usa um link de demonstração (<code id="demoModalHref">#download-...</code>). Para apontar para o download ou página real do jogo, basta substituir o atributo <code>href</code> diretamente no bloco HTML deste card.
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="aqua-btn aqua-btn-blue" id="openGuideFromDemo">Ver Guia de Edição</button>
+                    <button type="button" class="aqua-btn" data-close-modal>Entendi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT OPCIONAL DE INTERATIVIDADE
+         Observação: NENHUM jogo é renderizado por arrays aqui.
+         O script apenas lê os elementos <div class="game-card">
+         estáticos do HTML para filtrar, buscar, ordenar e contar.
+         ========================================================= -->
+    <!-- Script externo de interatividade (busca, filtros, favoritos, modais) -->
+    <script src="js/script.js" defer></script>
+</body>
+</html>

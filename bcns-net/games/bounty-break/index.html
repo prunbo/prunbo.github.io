@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111d24">
+  <meta name="description" content="Bounty Break é uma arena pirata de sobrevivência: comece com os punhos, compre armas e God Fruits a cada onda e enfrente chefes pelo Grand Line.">
+  <title>Bounty Break — Arena Pirata</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111d24'/%3E%3Cpath d='M32 8 56 32 32 56 8 32Z' fill='none' stroke='%23e8bd7b' stroke-width='2'/%3E%3Cpath d='M32 17v30M25 25h14M18 33c0 8 6 14 14 14s14-6 14-14M18 33l-4 4M18 33l4 4M46 33l-4 4M46 33l4 4' fill='none' stroke='%23ffedcc' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    html,body{margin:0;width:100%;height:100%;background:#0c1b24;overflow:hidden}
+    #boot{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#143343,#0a151d 75%);color:#e8bd7b;font-family:Georgia,serif;letter-spacing:.24em;font-size:12px;text-align:center}
+    #boot strong{display:block;font-size:34px;letter-spacing:.03em;color:#ffedcc;margin-bottom:7px}
+    #boot i{display:block;width:34px;height:1px;background:#e8bd7b88;margin:14px auto}
+    #boot-error{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:#0c161f;color:#ffedcc;font-family:system-ui,sans-serif;text-align:center}
+    #boot-error>div{max-width:560px}
+    #boot-error h1{font-family:Georgia,serif;font-size:34px;margin:0 0 10px;color:#ffd59a}
+    #boot-error .detail{color:#ff9d8a;font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;background:#1a2833;border:1px solid #31465a;padding:8px 10px;margin:10px 0;border-radius:6px}
+    #boot-error p{color:#c9baa5;line-height:1.55;font-size:14px}
+    #boot-error code{color:#ffd59a;background:#1b2933;padding:2px 5px;border-radius:4px}
+    #boot-error .retry{display:inline-block;margin-top:14px;padding:10px 22px;border:1px solid #e8bd7b;color:#111d24;background:linear-gradient(180deg,#ffe070,#c76412);font-weight:700;text-decoration:none;border-radius:8px}
+  </style>
+</head>
+<body>
+  <div id="boot"><div><strong>Bounty Break</strong>CARREGANDO A ARENA<i></i></div></div>
+  <canvas id="game" aria-label="Arena de combate"></canvas>
+  <div id="ui"></div>
+  <div id="boot-error" hidden>
+    <div>
+      <h1 id="boot-error-title">Não foi possível abrir a arena</h1>
+      <div class="detail" id="boot-error-detail"></div>
+      <p id="boot-error-hint">Este jogo é um site estático e precisa ser aberto por HTTP (GitHub Pages ou servidor local). Abrir o <code>index.html</code> direto do disco bloqueia os módulos JavaScript.</p>
+      <p>Verifique no GitHub Pages: <strong>Settings → Pages → Source: Deploy from a branch → pasta <code>/docs</code></strong>, aguarde 1–2 minutos no primeiro deploy e recarregue com <code>Ctrl+Shift+R</code>.</p>
+      <a class="retry" href=".">Tentar novamente</a>
+    </div>
+  </div>
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#0b151d;color:#ffedcc;font-family:sans-serif">Ative o JavaScript para jogar Bounty Break.</p></noscript>
+  <script>
+    (function () {
+      var boot = document.getElementById('boot');
+      var errBox = document.getElementById('boot-error');
+      var failed = false;
+      function fail(title, detail, hint) {
+        if (failed) return;
+        failed = true;
+        boot.hidden = true;
+        errBox.hidden = false;
+        document.getElementById('boot-error-title').textContent = title;
+        document.getElementById('boot-error-detail').textContent = detail || '';
+        if (hint) document.getElementById('boot-error-hint').textContent = hint;
+      }
+      window.__bountyBootVersion = "2026-02-bootfix-2";
+      window.__bootFail = fail;
+      // Watchdog: even if load/error events behave oddly, we never hang silently.
+      window.setTimeout(function () {
+        if (!window.__bountyReady) {
+          fail('A arena não respondeu', 'O jogo não sinalizou inicialização em 12s.', 'Recarregue com Ctrl+Shift+R. Se persistir, confira no GitHub Pages se a pasta publicada é /docs e se o deploy terminou (aba Actions ou o selo verde em Settings → Pages).');
+        }
+      }, 12000);
+      var base = new URL('./game/', document.baseURI);
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = new URL('style.css', base).href;
+      css.onerror = function () { fail('Estilos não encontrados', 'Falha ao baixar ' + css.href, 'O arquivo docs/game/style.css não está sendo servido. No GitHub Pages, publique a pasta /docs (não a raiz do repositório).'); };
+      document.head.appendChild(css);
+      var js = document.createElement('script');
+      js.type = 'module';
+      js.src = new URL('main.js', base).href;
+      js.onerror = function () { fail('Não foi possível carregar o jogo', 'Falha ao baixar ' + js.href + ' (404 ou caminho errado).', 'Se você publicou o repositório inteiro, mude o GitHub Pages para a pasta /docs. Se já publicou /docs, aguarde o primeiro deploy terminar e recarregue com Ctrl+Shift+R.'); };
+      document.head.appendChild(js);
+      // Runtime errors during module evaluation/reporting (before the app marks itself started)
+      window.addEventListener('error', function (e) {
+        if (window.__bountyStarted) return;
+        fail('Erro ao iniciar o jogo', (e.message || 'erro desconhecido') + (e.filename ? ' — ' + e.filename + (e.lineno ? ':' + e.lineno : '') : ''));
+      });
+    })();
+  </script>
+</body>
+</html>

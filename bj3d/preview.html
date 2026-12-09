@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Calculadora de custos e precificação para impressão 3D: custo real por peça, preço de venda com lucro e composição detalhada dos custos." />
+<title>Calculadora de Custos • Impressão 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%234aa8ff'/%3E%3Ccircle cx='34' cy='32' r='15' fill='white' opacity='.85'/%3E%3C/svg%3E" />
+<style>
+/* ============================================================
+   Calculadora de Impressão 3D — Tema Frutiger Aero
+   Céu azul, auroras, bolhas, gotas d'água, vidro fosco
+   brilhante e botões com gloss (estética 2004–2013).
+   ============================================================ */
+
+*{box-sizing:border-box}
+
+:root{
+  --deep:#0a3a52;        /* texto principal */
+  --muted:#3d6b8a;       /* texto secundário */
+  --aqua:#2ee6a8;
+  --aqua-dark:#0bbf8a;
+  --blue:#2f9df4;
+  --blue-dark:#1b7fd4;
+  --purple:#a78bfa;
+  --orange:#ffb454;
+  --pink:#f472b6;
+  --red:#ff6b6b;
+  --glass-border:rgba(255,255,255,.9);
+  --shadow:0 14px 34px rgba(10,80,120,.18);
+  --radius:20px;
+}
+
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  color:var(--deep);
+  background:linear-gradient(180deg,#5db9f2 0%,#8fd4fb 28%,#c9ecff 55%,#eaf9ff 78%,#f4fff4 100%);
+  min-height:100vh;
+  padding:28px 18px 90px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+::selection{background:rgba(46,230,168,.45)}
+
+/* ---------- Fundo decorativo ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+
+.aurora{position:absolute;border-radius:50%;filter:blur(55px);opacity:.55}
+.a1{width:560px;height:240px;left:-120px;top:-70px;transform:rotate(-16deg);
+  background:linear-gradient(90deg,#7ed957,#2ee6a8 60%,#4aa8ff)}
+.a2{width:520px;height:220px;right:-140px;top:8%;transform:rotate(14deg);
+  background:linear-gradient(90deg,#4aa8ff,#a78bfa)}
+.a3{width:640px;height:200px;left:30%;top:38%;transform:rotate(-8deg);
+  background:linear-gradient(90deg,#2ee6a8,#7ed957);opacity:.35}
+
+/* Brilho de lente (lens flare) */
+.flare{position:absolute;top:-90px;right:-70px;width:360px;height:360px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 0 12%,rgba(255,255,255,.45) 26%,rgba(255,255,255,0) 62%),
+    radial-gradient(circle at 38% 34%,rgba(255,255,255,.85),rgba(255,255,255,0) 45%)}
+.flare.f2{top:auto;right:auto;left:12%;bottom:24%;width:120px;height:120px;opacity:.5}
+
+/* Bolhas subindo */
+.bubbles{position:absolute;inset:0}
+.bubble{
+  position:absolute;bottom:-60px;left:var(--x);
+  width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 12%,rgba(255,255,255,.25) 38%,rgba(160,220,255,.18) 62%,rgba(255,255,255,.45) 100%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset -3px -4px 8px rgba(90,180,230,.35),0 2px 6px rgba(60,140,200,.15);
+  animation:rise var(--d) linear var(--delay) infinite;
+  opacity:0;
+}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  8%{opacity:.95}
+  50%{transform:translateY(-55vh) translateX(14px)}
+  92%{opacity:.9}
+  100%{transform:translateY(-112vh) translateX(-8px);opacity:0}
+}
+
+/* Grama na base */
+.grass{position:absolute;left:0;right:0;bottom:0;width:100%;height:200px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+
+header{margin-bottom:22px;text-align:center}
+h1{
+  font-size:2rem;margin:0 0 6px;letter-spacing:-.02em;color:var(--deep);
+  text-shadow:0 1px 0 rgba(255,255,255,.75),0 2px 10px rgba(10,80,120,.15);
+}
+h1 span{color:var(--aqua-dark)}
+header p{margin:0;color:var(--muted);font-size:.95rem;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:18px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+/* ---------- Cartões de vidro ---------- */
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.55));
+  -webkit-backdrop-filter:blur(12px) saturate(1.5);
+  backdrop-filter:blur(12px) saturate(1.5);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(120,180,220,.15);
+}
+/* Brilho superior do vidro */
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:52%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0));
+  border-radius:var(--radius) var(--radius) 50% 50%/var(--radius) var(--radius) 26px 26px;
+}
+.card > *{position:relative;z-index:1}
+.card + .card{margin-top:18px}
+
+.col-results{position:sticky;top:20px}
+@media (max-width:900px){.col-results{position:static}}
+
+h2{
+  font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;
+  color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:8px;font-weight:700;
+}
+/* Bolinha "gota d'água" dos títulos */
+.dot{
+  width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#fff 0 22%,var(--aqua) 55%,var(--aqua-dark));
+  box-shadow:0 0 8px rgba(46,230,168,.8),inset 0 -1px 2px rgba(0,0,0,.15);
+}
+.dot.blue{
+  background:radial-gradient(circle at 32% 30%,#fff 0 22%,var(--blue) 55%,var(--blue-dark));
+  box-shadow:0 0 8px rgba(47,157,244,.8),inset 0 -1px 2px rgba(0,0,0,.15);
+}
+
+/* ---------- Campos ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.grid2:last-child{margin-bottom:0}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field > span{
+  font-size:.7rem;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.06em;font-weight:700;
+}
+
+input[type=number]{
+  width:100%;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(238,250,255,.92));
+  border:1px solid rgba(110,175,220,.65);
+  border-radius:12px;
+  padding:10px 12px;color:var(--deep);font-size:.95rem;font-family:inherit;
+  font-variant-numeric:tabular-nums;outline:none;
+  box-shadow:inset 0 2px 6px rgba(10,80,120,.12),0 1px 0 rgba(255,255,255,.85);
+  transition:border-color .15s,box-shadow .15s;
+}
+input[type=number]:focus{
+  border-color:var(--blue);
+  box-shadow:inset 0 2px 6px rgba(10,80,120,.10),0 0 0 3px rgba(47,157,244,.28);
+}
+
+/* ---------- Seletor de modo (markup/margem) ---------- */
+.seg{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{
+  flex:1;min-width:150px;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(210,238,255,.9));
+  border:1px solid rgba(110,175,220,.65);color:var(--muted);
+  padding:10px;border-radius:12px;cursor:pointer;
+  font-size:.8rem;font-weight:700;transition:.15s;font-family:inherit;
+  box-shadow:0 2px 8px rgba(10,80,120,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.seg button:hover{color:var(--deep);border-color:var(--blue)}
+.seg button.active{
+  background:linear-gradient(180deg,#8ff5d2,#2ee6a8 55%,#0bbf8a);
+  border-color:rgba(255,255,255,.9);color:#04382a;
+  box-shadow:0 4px 14px rgba(11,191,138,.4),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+/* ---------- Resultado ---------- */
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,rgba(46,230,168,.4),rgba(74,168,255,.35));
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:18px;padding:18px 16px;margin-bottom:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 18px rgba(255,255,255,.25),0 10px 24px rgba(20,120,200,.22);
+}
+.hero::before{ /* brilho de água no topo */
+  content:"";position:absolute;inset:0 0 auto 0;height:55%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));
+}
+.hero > *:not(.drop){position:relative;z-index:1}
+
+/* Gotas d'água decorativas */
+.drop{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,.25) 45%,rgba(160,220,255,.2) 70%,rgba(255,255,255,.5));
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset -2px -3px 5px rgba(90,180,230,.3);
+}
+
+.hero-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:#0a4a63;font-weight:700}
+.hero-value{
+  font-size:2.3rem;font-weight:800;letter-spacing:-.03em;margin:6px 0 10px;
+  color:#06314a;line-height:1.1;
+  text-shadow:0 1px 0 rgba(255,255,255,.85),0 3px 12px rgba(10,80,120,.2);
+}
+
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{
+  font-size:.75rem;padding:5px 12px;border-radius:999px;font-weight:700;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(220,242,255,.85));
+  border:1px solid rgba(255,255,255,.95);color:var(--muted);
+  box-shadow:0 2px 6px rgba(10,80,120,.15),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.chip.good{color:#067a52;background:linear-gradient(180deg,#c9fbe9,#8ff5d2)}
+.chip.bad{color:#b3261e;background:linear-gradient(180deg,#ffe1e1,#ffc9c9)}
+
+/* Barra de composição */
+.bar{
+  display:flex;height:14px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 2px 5px rgba(10,80,120,.18);margin-bottom:12px;
+}
+.bseg{height:100%;transition:width .25s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+
+.legend{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:7px}
+.legend li{display:flex;align-items:center;gap:8px;font-size:.82rem}
+.legend .sw{
+  width:10px;height:10px;border-radius:4px;flex:0 0 auto;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 1px 2px rgba(10,80,120,.25);
+}
+.legend .nm{flex:1;color:#155a7d}
+.legend .vl{font-variant-numeric:tabular-nums;color:var(--deep);font-weight:700}
+.legend .pc{width:50px;text-align:right;font-variant-numeric:tabular-nums;font-size:.74rem;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(226,246,255,.85));
+  border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:10px 12px;
+  box-shadow:0 3px 10px rgba(10,80,120,.12),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.stat span{
+  display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:700;margin-bottom:4px;
+}
+.stat strong{font-size:.98rem;font-variant-numeric:tabular-nums;color:var(--deep)}
+
+/* ---------- Botões com gloss ---------- */
+.actions{display:flex;gap:10px;margin-top:16px}
+
+.btn{
+  position:relative;overflow:hidden;flex:1;padding:11px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(180deg,#cfeeff,#8fd4fb 48%,#4aa8ff);
+  color:#06314a;font-weight:700;font-size:.84rem;cursor:pointer;
+  font-family:inherit;transition:filter .15s,transform .1s;
+  box-shadow:0 4px 14px rgba(20,120,200,.35),inset 0 1px 0 rgba(255,255,255,.95);
+}
+/* Gloss clássico do Aero: metade superior branca e translúcida */
+.btn::before{
+  content:"";position:absolute;left:3px;right:3px;top:2px;height:48%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 60%,rgba(255,255,255,0));
+  border-radius:999px 999px 50% 50%/999px 999px 14px 14px;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.seg button:focus-visible{outline:3px solid rgba(47,157,244,.6);outline-offset:2px}
+
+.btn.primary{
+  background:linear-gradient(180deg,#a5f7dc,#2ee6a8 48%,#0bbf8a);color:#04382a;
+  box-shadow:0 4px 16px rgba(11,191,138,.45),inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+/* Botão final: copiar apenas o valor para pagamento */
+.btn.pay{
+  width:100%;margin-top:10px;padding:13px;
+  background:linear-gradient(180deg,#ffe9a8,#ffb454 48%,#ff8a3d);
+  color:#5a2d00;font-size:.9rem;
+  box-shadow:0 5px 18px rgba(255,150,50,.45),inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+footer{
+  text-align:center;color:#0a4a63;font-size:.78rem;margin-top:28px;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);font-weight:600;
+}
+
+/* ---------- Acessibilidade / movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+  .bubble{animation:none;opacity:.5}
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ===== Fundo decorativo Frutiger Aero ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="flare"></div>
+    <div class="flare f2"></div>
+    <div class="bubbles">
+      <span class="bubble" style="--x:6%;--s:22px;--d:16s;--delay:0s"></span>
+      <span class="bubble" style="--x:14%;--s:38px;--d:20s;--delay:3s"></span>
+      <span class="bubble" style="--x:24%;--s:16px;--d:13s;--delay:6s"></span>
+      <span class="bubble" style="--x:38%;--s:30px;--d:18s;--delay:1.5s"></span>
+      <span class="bubble" style="--x:46%;--s:14px;--d:11s;--delay:9s"></span>
+      <span class="bubble" style="--x:52%;--s:20px;--d:15s;--delay:4s"></span>
+      <span class="bubble" style="--x:63%;--s:44px;--d:22s;--delay:2s"></span>
+      <span class="bubble" style="--x:74%;--s:18px;--d:12s;--delay:7s"></span>
+      <span class="bubble" style="--x:84%;--s:28px;--d:17s;--delay:5s"></span>
+      <span class="bubble" style="--x:92%;--s:34px;--d:19s;--delay:8s"></span>
+    </div>
+    <svg class="grass" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0,110 C200,60 420,150 640,105 C860,60 1080,140 1300,95 C1360,83 1410,90 1440,100 L1440,240 L0,240 Z" fill="#8fe388" opacity=".5"/>
+      <path d="M0,150 C240,105 480,180 720,140 C960,100 1200,170 1440,130 L1440,240 L0,240 Z" fill="#5cc95e" opacity=".6"/>
+      <path d="M0,185 C280,150 560,205 840,175 C1120,145 1300,195 1440,170 L1440,240 L0,240 Z" fill="#3aa84f" opacity=".8"/>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <h1>Calculadora de <span>Impressão 3D</span></h1>
+      <p>Custo real por peça + preço de venda com lucro. Valores em Reais (R$).</p>
+    </header>
+
+    <div class="layout">
+      <!-- ================= ENTRADAS ================= -->
+      <div class="col-inputs">
+
+        <section class="card">
+          <h2><span class="dot"></span>Produção</h2>
+          <div class="grid2">
+            <label class="field">
+              <span>Peso da peça (g)</span>
+              <input id="peso" type="number" value="50" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Quantidade de peças</span>
+              <input id="qtd" type="number" value="1" min="1" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field">
+              <span>Tempo de impressão (horas)</span>
+              <input id="horas" type="number" value="2" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>+ minutos</span>
+              <input id="min" type="number" value="30" min="0" max="59" step="1" inputmode="numeric">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="dot"></span>Material</h2>
+          <div class="grid2">
+            <label class="field">
+              <span>Preço do filamento (R$/kg)</span>
+              <input id="precoKg" type="number" value="120" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Perda / falha de impressão (%)</span>
+              <input id="falha" type="number" value="5" min="0" step="1" inputmode="numeric">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="dot"></span>Energia elétrica</h2>
+          <div class="grid2">
+            <label class="field">
+              <span>Potência da impressora (W)</span>
+              <input id="potencia" type="number" value="120" min="0" step="10" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Preço do kWh (R$)</span>
+              <input id="precoKwh" type="number" value="0.95" min="0" step="0.01" inputmode="decimal">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="dot"></span>Máquina e mão de obra</h2>
+          <div class="grid2">
+            <label class="field">
+              <span>Custo da máquina (R$/hora)</span>
+              <input id="custoHoraMaq" type="number" value="1.50" min="0" step="0.10" inputmode="decimal">
+            </label>
+            <label class="field">
+              <span>Valor da sua hora (R$/hora)</span>
+              <input id="valorHoraMao" type="number" value="20" min="0" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field">
+              <span>Trabalho manual (minutos)</span>
+              <input id="minManual" type="number" value="10" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Custos extras por peça (R$)</span>
+              <input id="extras" type="number" value="2.00" min="0" step="0.50" inputmode="decimal">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="dot"></span>Precificação</h2>
+          <div class="seg" id="modo">
+            <button type="button" data-modo="markup" class="active">Markup (sobre o custo)</button>
+            <button type="button" data-modo="margem">Margem (sobre a venda)</button>
+          </div>
+          <div class="grid2">
+            <label class="field">
+              <span id="pctLabel">Markup desejado (%)</span>
+              <input id="pct" type="number" value="100" min="0" step="5" inputmode="numeric">
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= RESULTADOS ================= -->
+      <div class="col-results">
+        <section class="card">
+          <h2><span class="dot blue"></span>Resultado</h2>
+
+          <div class="hero">
+            <span class="drop" style="width:14px;height:14px;top:10px;left:14px"></span>
+            <span class="drop" style="width:9px;height:9px;top:24px;left:36px"></span>
+            <span class="drop" style="width:11px;height:11px;top:12px;right:18px"></span>
+            <span class="drop" style="width:7px;height:7px;top:28px;right:42px"></span>
+            <div class="hero-label">Preço de venda sugerido (por peça)</div>
+            <div class="hero-value" id="rPreco">R$ 0,00</div>
+            <div class="chips">
+              <span class="chip" id="rChipLucro">Lucro R$ 0,00</span>
+              <span class="chip" id="rChipMargem">Margem 0%</span>
+            </div>
+          </div>
+
+          <div class="bar" id="bar"></div>
+          <ul class="legend" id="legend"></ul>
+
+          <div class="stats">
+            <div class="stat"><span>Custo por peça</span><strong id="rCusto">R$ 0,00</strong></div>
+            <div class="stat"><span>Tempo total do lote</span><strong id="rTempo">0h 00min</strong></div>
+            <div class="stat"><span>Custo do lote</span><strong id="rCustoLote">R$ 0,00</strong></div>
+            <div class="stat"><span>Lucro do lote</span><strong id="rLucroLote">R$ 0,00</strong></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="btnCopiar" type="button">Copiar resumo</button>
+            <button class="btn" id="btnReset" type="button">Restaurar</button>
+          </div>
+          <button class="btn pay" id="btnCopiarValor" type="button">Copiar valor para pagamento</button>
+        </section>
+      </div>
+    </div>
+
+    <footer>Feito para uso pessoal • ajuste os valores conforme sua realidade</footer>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Helpers ---------- */
+  const nfBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const nfPct = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const money = (v) => nfBRL.format(isFinite(v) ? v : 0);
+  const pctStr = (v) => nfPct.format(isFinite(v) ? v : 0) + "%";
+
+  const $ = (id) => document.getElementById(id);
+
+  const ids = [
+    "peso", "qtd", "horas", "min", "precoKg", "falha", "potencia", "precoKwh",
+    "custoHoraMaq", "valorHoraMao", "minManual", "extras", "pct"
+  ];
+  const els = {};
+  ids.forEach((id) => (els[id] = $(id)));
+
+  const DEFAULTS = {
+    peso: 50, qtd: 1, horas: 2, min: 30, precoKg: 120, falha: 5,
+    potencia: 120, precoKwh: 0.95, custoHoraMaq: 1.5, valorHoraMao: 20,
+    minManual: 10, extras: 2, pct: 100
+  };
+
+  let modo = "markup"; // 'markup' | 'margem'
+  let ultimoResumo = "";
+  let ultimoPreco = "R$ 0,00"; // apenas o valor do preço de venda
+
+  /* ---------- Utilidades ---------- */
+  function num(el) {
+    const v = parseFloat(el.value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+
+  function fmtTempo(horas) {
+    const totalMin = Math.round(horas * 60);
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    return h + "h " + String(m).padStart(2, "0") + "min";
+  }
+
+  /* Copia um texto para a área de transferência (com fallback). */
+  async function copiarTexto(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { /* mantém ok=false */ }
+      document.body.removeChild(ta);
+      return ok;
+    }
+  }
+
+  /* Mostra feedback temporário no botão ("Copiado! ✓"). */
+  function feedbackBotao(btn, ok) {
+    const original = btn.dataset.label || btn.textContent;
+    btn.dataset.label = original;
+    btn.textContent = ok ? "Copiado! ✓" : "Erro ao copiar";
+    setTimeout(() => (btn.textContent = original), 1600);
+  }
+
+  /* ---------- Cálculo + render ---------- */
+  function render() {
+    const peso      = num(els.peso);
+    const qtd       = Math.max(1, Math.round(num(els.qtd)));
+    const horas     = num(els.horas) + num(els.min) / 60;
+    const precoKg   = num(els.precoKg);
+    const falhaPct  = num(els.falha);
+    const potencia  = num(els.potencia);
+    const precoKwh  = num(els.precoKwh);
+    const custoHora = num(els.custoHoraMaq);
+    const valorHora = num(els.valorHoraMao);
+    const minManual = num(els.minManual);
+    const extras    = num(els.extras);
+    const pct       = num(els.pct);
+
+    /* --- Custos por peça --- */
+    const custoMaterial = (peso / 1000) * precoKg;
+    const custoEnergia  = (potencia / 1000) * horas * precoKwh;
+    const custoMaquina  = horas * custoHora;
+    const custoMao      = (minManual / 60) * valorHora;
+
+    const custoBase  = custoMaterial + custoEnergia + custoMaquina + custoMao + extras;
+    const custoFalha = custoBase * (falhaPct / 100);
+    const custoTotal = custoBase + custoFalha;
+
+    /* --- Preço de venda --- */
+    let preco;
+    if (modo === "markup") {
+      preco = custoTotal * (1 + pct / 100);
+    } else {
+      const m = Math.min(pct, 99.9) / 100;
+      preco = custoTotal / (1 - m);
+    }
+    const lucro  = preco - custoTotal;
+    const margem = preco > 0 ? (lucro / preco) * 100 : 0;
+
+    /* --- Totais do lote --- */
+    const custoLote = custoTotal * qtd;
+    const lucroLote = lucro * qtd;
+    const receitaLote = preco * qtd;
+    const tempoLote = horas * qtd;
+
+    /* ---------- Atualiza DOM ---------- */
+    $("rPreco").textContent = money(preco);
+    ultimoPreco = money(preco); // valor usado pelo botão "Copiar valor para pagamento"
+
+    $("rChipLucro").textContent = "Lucro " + money(lucro) + " / peça";
+    $("rChipLucro").className = "chip " + (lucro > 0 ? "good" : "bad");
+
+    const chipMargem = $("rChipMargem");
+    chipMargem.textContent = "Margem " + pctStr(margem);
+    chipMargem.className = "chip " + (margem >= 30 ? "good" : margem > 0 ? "" : "bad");
+
+    $("rCusto").textContent = money(custoTotal);
+    $("rTempo").textContent = fmtTempo(tempoLote);
+    $("rCustoLote").textContent = money(custoLote);
+    $("rLucroLote").textContent = money(lucroLote);
+
+    /* --- Composição do custo --- */
+    const itens = [
+      { nome: "Material",     valor: custoMaterial, cor: "#2ee6a8" },
+      { nome: "Energia",      valor: custoEnergia,  cor: "#4aa8ff" },
+      { nome: "Máquina",      valor: custoMaquina,  cor: "#a78bfa" },
+      { nome: "Mão de obra",  valor: custoMao,      cor: "#ffb454" },
+      { nome: "Extras",       valor: extras,        cor: "#f472b6" },
+      { nome: "Perda/falha",  valor: custoFalha,    cor: "#ff6b6b" }
+    ];
+
+    const bar = $("bar");
+    const legend = $("legend");
+    bar.innerHTML = "";
+    legend.innerHTML = "";
+
+    itens.forEach((it) => {
+      if (it.valor <= 0.000001) return;
+      const p = custoTotal > 0 ? (it.valor / custoTotal) * 100 : 0;
+
+      const seg = document.createElement("div");
+      seg.className = "bseg";
+      seg.style.width = p + "%";
+      seg.style.background = it.cor;
+      seg.title = it.nome + ": " + money(it.valor) + " (" + pctStr(p) + ")";
+      bar.appendChild(seg);
+
+      const li = document.createElement("li");
+      li.innerHTML =
+        '<span class="sw" style="background:' + it.cor + '"></span>' +
+        '<span class="nm">' + it.nome + "</span>" +
+        '<span class="vl">' + money(it.valor) + "</span>" +
+        '<span class="pc">' + pctStr(p) + "</span>";
+      legend.appendChild(li);
+    });
+
+    if (custoTotal <= 0) {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="nm" style="color:#3d6b8a">Preencha os dados para ver a composição do custo.</span>';
+      legend.appendChild(li);
+    }
+
+    /* --- Resumo para copiar --- */
+    ultimoResumo =
+      "=== ORÇAMENTO DE IMPRESSÃO 3D ===\n" +
+      "Peça: " + peso + " g | Tempo: " + fmtTempo(horas) + " | Qtd: " + qtd + "\n\n" +
+      "CUSTOS POR PEÇA\n" +
+      "- Material:     " + money(custoMaterial) + "\n" +
+      "- Energia:      " + money(custoEnergia) + "\n" +
+      "- Máquina:      " + money(custoMaquina) + "\n" +
+      "- Mão de obra:  " + money(custoMao) + "\n" +
+      "- Extras:       " + money(extras) + "\n" +
+      "- Perda (" + falhaPct + "%): " + money(custoFalha) + "\n" +
+      "CUSTO TOTAL:    " + money(custoTotal) + "\n\n" +
+      "PRECIFICAÇÃO (" + (modo === "markup" ? "markup " + pct + "%" : "margem " + pct + "%") + ")\n" +
+      "- Preço de venda: " + money(preco) + "\n" +
+      "- Lucro/peça:     " + money(lucro) + "  (" + pctStr(margem) + ")\n\n" +
+      "LOTE (" + qtd + " peças)\n" +
+      "- Custo total:  " + money(custoLote) + "\n" +
+      "- Receita:      " + money(receitaLote) + "\n" +
+      "- Lucro total:  " + money(lucroLote) + "\n" +
+      "- Tempo total:  " + fmtTempo(tempoLote);
+  }
+
+  /* ---------- Eventos ---------- */
+  ids.forEach((id) => els[id].addEventListener("input", render));
+
+  document.querySelectorAll("#modo button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      modo = btn.dataset.modo;
+      document.querySelectorAll("#modo button").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      $("pctLabel").textContent =
+        modo === "markup" ? "Markup desejado (%)" : "Margem desejada (%)";
+      render();
+    });
+  });
+
+  $("btnCopiar").addEventListener("click", async () => {
+    feedbackBotao($("btnCopiar"), await copiarTexto(ultimoResumo));
+  });
+
+  /* Botão final: copia SOMENTE o valor do preço (para o cliente pagar) */
+  $("btnCopiarValor").addEventListener("click", async () => {
+    feedbackBotao($("btnCopiarValor"), await copiarTexto(ultimoPreco));
+  });
+
+  $("btnReset").addEventListener("click", () => {
+    Object.keys(DEFAULTS).forEach((k) => (els[k].value = DEFAULTS[k]));
+    modo = "markup";
+    document.querySelectorAll("#modo button").forEach((b) => {
+      b.classList.toggle("active", b.dataset.modo === "markup");
+    });
+    $("pctLabel").textContent = "Markup desejado (%)";
+    render();
+  });
+
+  /* ---------- Inicialização ---------- */
+  render();
+})();
+
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Calculadora de custos e precificação para impressão 3D: custo real por peça, preço de venda com lucro e composição detalhada dos custos." />
+<title>Calculadora de Custos • Impressão 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%234aa8ff'/%3E%3Ccircle cx='34' cy='32' r='15' fill='white' opacity='.85'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Fundo decorativo Frutiger Aero ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="flare"></div>
+    <div class="flare f2"></div>
+    <div class="bubbles">
+      <span class="bubble" style="--x:6%;--s:22px;--d:16s;--delay:0s"></span>
+      <span class="bubble" style="--x:14%;--s:38px;--d:20s;--delay:3s"></span>
+      <span class="bubble" style="--x:24%;--s:16px;--d:13s;--delay:6s"></span>
+      <span class="bubble" style="--x:38%;--s:30px;--d:18s;--delay:1.5s"></span>
+      <span class="bubble" style="--x:46%;--s:14px;--d:11s;--delay:9s"></span>
+      <span class="bubble" style="--x:52%;--s:20px;--d:15s;--delay:4s"></span>
+      <span class="bubble" style="--x:63%;--s:44px;--d:22s;--delay:2s"></span>
+      <span class="bubble" style="--x:74%;--s:18px;--d:12s;--delay:7s"></span>
+      <span class="bubble" style="--x:84%;--s:28px;--d:17s;--delay:5s"></span>
+      <span class="bubble" style="--x:92%;--s:34px;--d:19s;--delay:8s"></span>
+    </div>
+    <svg class="grass" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0,110 C200,60 420,150 640,105 C860,60 1080,140 1300,95 C1360,83 1410,90 1440,100 L1440,240 L0,240 Z" fill="#8fe388" opacity=".5"/>
+      <path d="M0,150 C240,105 480,180 720,140 C960,100 1200,170 1440,130 L1440,240 L0,240 Z" fill="#5cc95e" opacity=".6"/>
+      <path d="M0,185 C280,150 560,205 840,175 C1120,145 1300,195 1440,170 L1440,240 L0,240 Z" fill="#3aa84f" opacity=".8"/>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <h1>Calculadora de <span>Impressão 3D</span></h1>
+      <p>Custo real por peça + preço de venda com lucro. Valores em Reais (R$).</p>
+    </header>
+
+    <div class="layout">
+      <!-- ================= ENTRADAS ================= -->
+      <div class="col-inputs">
+
+        <section class="card">
+          <h2><span class="dot"></span>Produção</h2>
+          <div class="grid2">
+            <label class="field">
+              <span>Peso da peça (g)</span>
+              <input id="peso" type="number" value="50" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Quantidade de peças</span>
+              <input id="qtd" type="number" value="1" min="1" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field">
+              <span>Tempo de impressão (horas)</span>
+              <input id="horas" type="number" value="2" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>+ minutos</span>
+              <input id="min" type="number" value="30" min="0" max="59" step="1" inputmode="numeric">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="dot"></span>Material</h2>
+          <div class="grid2">
+            <label class="field">
+              <span>Preço do filamento (R$/kg)</span>
+              <input id="precoKg" type="number" value="120" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Perda / falha de impressão (%)</span>
+              <input id="falha" type="number" value="5" min="0" step="1" inputmode="numeric">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="dot"></span>Energia elétrica</h2>
+          <div class="grid2">
+            <label class="field">
+              <span>Potência da impressora (W)</span>
+              <input id="potencia" type="number" value="120" min="0" step="10" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Preço do kWh (R$)</span>
+              <input id="precoKwh" type="number" value="0.95" min="0" step="0.01" inputmode="decimal">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="dot"></span>Máquina e mão de obra</h2>
+          <div class="grid2">
+            <label class="field">
+              <span>Custo da máquina (R$/hora)</span>
+              <input id="custoHoraMaq" type="number" value="1.50" min="0" step="0.10" inputmode="decimal">
+            </label>
+            <label class="field">
+              <span>Valor da sua hora (R$/hora)</span>
+              <input id="valorHoraMao" type="number" value="20" min="0" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field">
+              <span>Trabalho manual (minutos)</span>
+              <input id="minManual" type="number" value="10" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Custos extras por peça (R$)</span>
+              <input id="extras" type="number" value="2.00" min="0" step="0.50" inputmode="decimal">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="dot"></span>Precificação</h2>
+          <div class="seg" id="modo">
+            <button type="button" data-modo="markup" class="active">Markup (sobre o custo)</button>
+            <button type="button" data-modo="margem">Margem (sobre a venda)</button>
+          </div>
+          <div class="grid2">
+            <label class="field">
+              <span id="pctLabel">Markup desejado (%)</span>
+              <input id="pct" type="number" value="100" min="0" step="5" inputmode="numeric">
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= RESULTADOS ================= -->
+      <div class="col-results">
+        <section class="card">
+          <h2><span class="dot blue"></span>Resultado</h2>
+
+          <div class="hero">
+            <span class="drop" style="width:14px;height:14px;top:10px;left:14px"></span>
+            <span class="drop" style="width:9px;height:9px;top:24px;left:36px"></span>
+            <span class="drop" style="width:11px;height:11px;top:12px;right:18px"></span>
+            <span class="drop" style="width:7px;height:7px;top:28px;right:42px"></span>
+            <div class="hero-label">Preço de venda sugerido (por peça)</div>
+            <div class="hero-value" id="rPreco">R$ 0,00</div>
+            <div class="chips">
+              <span class="chip" id="rChipLucro">Lucro R$ 0,00</span>
+              <span class="chip" id="rChipMargem">Margem 0%</span>
+            </div>
+          </div>
+
+          <div class="bar" id="bar"></div>
+          <ul class="legend" id="legend"></ul>
+
+          <div class="stats">
+            <div class="stat"><span>Custo por peça</span><strong id="rCusto">R$ 0,00</strong></div>
+            <div class="stat"><span>Tempo total do lote</span><strong id="rTempo">0h 00min</strong></div>
+            <div class="stat"><span>Custo do lote</span><strong id="rCustoLote">R$ 0,00</strong></div>
+            <div class="stat"><span>Lucro do lote</span><strong id="rLucroLote">R$ 0,00</strong></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="btnCopiar" type="button">Copiar resumo</button>
+            <button class="btn" id="btnReset" type="button">Restaurar</button>
+          </div>
+          <button class="btn pay" id="btnCopiarValor" type="button">Copiar valor para pagamento</button>
+        </section>
+      </div>
+    </div>
+
+    <footer>Feito para uso pessoal • ajuste os valores conforme sua realidade</footer>
+  </div>
+
+<script src="script.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

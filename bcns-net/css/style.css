@@ -1,0 +1,1703 @@
+/* =========================================================
+   MEU ARQUIVO DE JOGOS — FOLHA DE ESTILOS
+   Arquivo: css/style.css
+   Visual: Frutiger Aero / Web 2.0 (inspirado no Windows Vista)
+   ---------------------------------------------------------
+   Sumário
+   1. Variáveis e configurações base
+   2. Contêiner principal (Aero Glass / 1050px)
+   3. Cabeçalho glossy
+   4. Corpo em duas colunas (sidebar + principal)
+   5. Grade e cards de jogos
+   6. Rodapé Web 2.0
+   7. Janelas modais Aero Glass
+   8. Responsividade
+   9. Utilitários
+   ========================================================= */
+
+/* =========================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES BASE (FRUTIGER AERO / WEB 2.0)
+   ========================================================= */
+:root {
+    --bg-forest-dark: #0d1f0d;
+    --bg-forest-mid: #1a331a;
+    --bg-forest-deep: #081308;
+    --container-bg: rgba(15, 25, 15, 0.85);
+    --border-aero: #4a7c44;
+    --border-aero-bright: #76d636;
+    --text-title: #ffffff;
+    --text-body: #d8e6d8;
+    --text-muted: #9eb99d;
+    --accent-lime: #76d636;
+    --accent-lime-card: #8ce645;
+    --accent-aqua: #4ce0d2;
+    --font-vista: 'Segoe UI', Frutiger, 'Frutiger Linotype', 'DejaVu Sans', Tahoma, Verdana, sans-serif;
+    --radius-container: 12px;
+    --radius-box: 9px;
+    --radius-card: 10px;
+    --shadow-text: 0 2px 4px rgba(0, 0, 0, 0.82);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Barra de rolagem estilizada no padrão Aero escuro */
+::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+}
+::-webkit-scrollbar-track {
+    background: #0a170a;
+    border-left: 1px solid #1e381e;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #5e9a54 0%, #315e2c 49%, #1e421b 51%, #3b7334 100%);
+    border: 1px solid #76d636;
+    border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #7cc95c 0%, #438437 49%, #285d22 51%, #509c3f 100%);
+}
+
+body {
+    margin: 0;
+    padding: 26px 16px 36px;
+    min-height: 100vh;
+    font-family: var(--font-vista);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-body);
+    position: relative;
+    overflow-x: hidden;
+    /* Fundo em gradiente verde-floresta/musgo profundo + brilho radial verde-limão no topo + textura sutil */
+    background-color: var(--bg-forest-dark);
+    background-image:
+        radial-gradient(ellipse 78% 420px at 50% -45px, rgba(118, 214, 54, 0.34) 0%, rgba(56, 138, 52, 0.16) 42%, rgba(13, 31, 13, 0) 78%),
+        radial-gradient(ellipse 48% 320px at 14% 22%, rgba(45, 168, 150, 0.11) 0%, transparent 72%),
+        radial-gradient(ellipse 46% 320px at 88% 18%, rgba(118, 214, 54, 0.12) 0%, transparent 72%),
+        radial-gradient(rgba(140, 230, 69, 0.065) 1px, transparent 1px),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.012) 0px,
+            rgba(255, 255, 255, 0.012) 2px,
+            transparent 2px,
+            transparent 8px
+        ),
+        linear-gradient(180deg, #0d1f0d 0%, #152b15 36%, #1a331a 68%, #0c1b0c 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+}
+
+/* Ondas de aurora translúcidas ao fundo (estilo papel de parede Windows Vista) */
+.vista-aurora-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.vista-aurora-bg::before,
+.vista-aurora-bg::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.42;
+}
+
+.vista-aurora-bg::before {
+    width: 820px;
+    height: 280px;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    background: radial-gradient(ellipse, rgba(140, 230, 69, 0.42) 0%, rgba(48, 158, 92, 0.16) 55%, transparent 80%);
+    animation: auroraPulse 14s ease-in-out infinite alternate;
+}
+
+.vista-aurora-bg::after {
+    width: 680px;
+    height: 240px;
+    top: 24%;
+    right: -180px;
+    transform: rotate(-18deg);
+    background: radial-gradient(ellipse, rgba(64, 212, 185, 0.22) 0%, rgba(74, 124, 68, 0.1) 58%, transparent 82%);
+    animation: auroraPulseRight 18s ease-in-out infinite alternate;
+}
+
+@keyframes auroraPulse {
+    0% { opacity: 0.34; transform: translateX(-50%) scale(1) rotate(-4deg); }
+    100% { opacity: 0.52; transform: translateX(-48%) scale(1.06) rotate(-1deg); }
+}
+
+@keyframes auroraPulseRight {
+    0% { opacity: 0.28; transform: scale(1) rotate(-18deg); }
+    100% { opacity: 0.44; transform: translateY(18px) scale(1.06) rotate(-14deg); }
+}
+
+a {
+    color: var(--accent-lime);
+    text-decoration: none;
+    transition: color 0.18s ease, text-shadow 0.18s ease;
+}
+
+a:hover {
+    color: #b4ff6e;
+    text-shadow: 0 0 8px rgba(118, 214, 54, 0.55);
+}
+
+:focus-visible {
+    outline: 2px solid #8ce645;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   2. CONTÊINER PRINCIPAL (AERO GLASS / 1050px)
+   ========================================================= */
+.archive-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1050px;
+    margin: 0 auto;
+    background: var(--container-bg);
+    border: 1px solid var(--border-aero);
+    border-radius: var(--radius-container);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px rgba(4, 12, 4, 0.88),
+        0 0 32px rgba(118, 214, 54, 0.16),
+        0 22px 54px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(230, 255, 212, 0.55),
+        inset 0 0 0 1px rgba(118, 214, 54, 0.14);
+}
+
+/* Reflexo glossy sutil no contorno superior do contêiner */
+.archive-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 14px;
+    right: 14px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(225, 255, 200, 0.75) 50%, transparent 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* =========================================================
+   3. CABEÇALHO (HEADER GLOSSY AERO GLASS)
+   ========================================================= */
+.site-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 26px;
+    overflow: hidden;
+    /* Gradiente glossy verde-escuro para preto com divisão de brilho estilo Windows Vista */
+    background:
+        radial-gradient(ellipse 65% 130% at 12% 110%, rgba(118, 214, 54, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 110% at 88% 100%, rgba(56, 198, 178, 0.16) 0%, transparent 70%),
+        linear-gradient(
+            180deg,
+            #2d622a 0%,
+            #1d461d 32%,
+            #143315 49%,
+            #071208 51%,
+            #0a1a0b 78%,
+            #102711 100%
+        );
+    border-bottom: 1px solid #4a7c44;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(140, 230, 69, 0.32),
+        0 5px 18px rgba(0, 0, 0, 0.58);
+}
+
+/* Linha de brilho branco semi-transparente na metade superior (reflexo glossy) */
+.site-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(235, 255, 228, 0.14) 58%,
+        rgba(255, 255, 255, 0.04) 98%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+
+/* Faixas diagonais de vidro Aero no cabeçalho */
+.site-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        118deg,
+        transparent 24%,
+        rgba(255, 255, 255, 0.08) 24.4%,
+        rgba(255, 255, 255, 0.02) 34%,
+        transparent 34.4%,
+        transparent 38%,
+        rgba(255, 255, 255, 0.055) 38.3%,
+        rgba(255, 255, 255, 0.01) 42%,
+        transparent 42.3%,
+        transparent 72%,
+        rgba(140, 230, 69, 0.06) 72.4%,
+        transparent 82%
+    );
+    pointer-events: none;
+}
+
+.header-brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* Ícone estilo Orbe / Janela brilhante (Windows Vista Start Orb) */
+.aero-orb {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 50% 88%, #b6ff5e 0%, #44b838 28%, #165e3a 62%, #092117 100%);
+    border: 2px solid rgba(215, 255, 200, 0.72);
+    box-shadow:
+        0 0 0 1px rgba(4, 18, 6, 0.9),
+        0 0 18px rgba(118, 214, 54, 0.55),
+        0 6px 14px rgba(0, 0, 0, 0.7),
+        inset 0 -6px 12px rgba(140, 255, 110, 0.48),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.aero-orb:hover {
+    transform: scale(1.06);
+    box-shadow:
+        0 0 0 1px rgba(4, 18, 6, 0.9),
+        0 0 26px rgba(118, 240, 120, 0.82),
+        0 0 36px rgba(76, 224, 210, 0.45),
+        0 8px 18px rgba(0, 0, 0, 0.75),
+        inset 0 -6px 14px rgba(180, 255, 130, 0.72);
+}
+
+/* Reflexo de vidro curvo no topo da orbe */
+.aero-orb::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 9px;
+    right: 9px;
+    height: 28px;
+    border-radius: 50% 50% 45% 45% / 75% 75% 35% 35%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.86) 0%,
+        rgba(255, 255, 255, 0.34) 55%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+.aero-orb svg {
+    width: 36px;
+    height: 36px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+}
+
+.header-titles h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    color: var(--text-title);
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.9),
+        0 0 14px rgba(118, 214, 54, 0.38);
+}
+
+.header-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    color: #cde8c8;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88);
+}
+
+.header-subtitle .highlight {
+    color: var(--accent-lime-card);
+    font-weight: 600;
+}
+
+/* Busca rápida estilo Windows Vista Explorer à direita do cabeçalho */
+.header-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.vista-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 235px;
+}
+
+.vista-search input {
+    width: 100%;
+    height: 33px;
+    padding: 0 34px 0 12px;
+    font-family: var(--font-vista);
+    font-size: 12.5px;
+    color: #f0fff0;
+    background: linear-gradient(180deg, rgba(8, 18, 9, 0.78) 0%, rgba(20, 38, 21, 0.72) 100%);
+    border: 1px solid #599451;
+    border-radius: 17px;
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.65),
+        0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.vista-search input::placeholder {
+    color: #9fc09d;
+}
+
+.vista-search input:focus {
+    outline: none;
+    border-color: #8ce645;
+    background: linear-gradient(180deg, rgba(10, 24, 12, 0.92) 0%, rgba(24, 48, 26, 0.88) 100%);
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.6),
+        0 0 12px rgba(118, 214, 54, 0.55);
+}
+
+.vista-search-icon {
+    position: absolute;
+    right: 11px;
+    width: 15px;
+    height: 15px;
+    color: #8ce645;
+    pointer-events: none;
+}
+
+.header-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: #d9f5d2;
+    background: linear-gradient(180deg, rgba(72, 122, 68, 0.48) 0%, rgba(16, 36, 17, 0.68) 100%);
+    border: 1px solid rgba(118, 214, 54, 0.42);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.status-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8ce645;
+    box-shadow: 0 0 6px #8ce645, 0 0 12px rgba(118, 214, 54, 0.8);
+}
+
+/* Botão de menu para telas pequenas */
+.mobile-sidebar-toggle {
+    display: none;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    margin-bottom: 14px;
+    font-family: var(--font-vista);
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 7px;
+    border: 1px solid #599451;
+    background: linear-gradient(180deg, #4b694d 0%, #2f4b31 48%, #182b19 51%, #254026 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 3px 8px rgba(0, 0, 0, 0.45);
+    text-shadow: var(--shadow-text);
+}
+
+/* =========================================================
+   4. CORPO EM DUAS COLUNAS (SIDEBAR 220px + PRINCIPAL)
+   ========================================================= */
+.layout-body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+    align-items: start;
+}
+
+/* ---------------------------------------------------------
+   4A. BARRA LATERAL ESQUERDA (220px)
+   --------------------------------------------------------- */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 220px;
+}
+
+.sidebar-box {
+    background: linear-gradient(180deg, rgba(19, 34, 20, 0.86) 0%, rgba(10, 20, 11, 0.9) 100%);
+    border: 1px solid #45753f;
+    border-radius: var(--radius-box);
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px rgba(4, 10, 4, 0.7),
+        0 6px 15px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(210, 255, 195, 0.22);
+}
+
+/* Cabeçalho de categoria em degradê cinza/verde metálico com bordas arredondadas */
+.sidebar-box-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f4fff2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(
+        180deg,
+        #687c69 0%,
+        #475b49 46%,
+        #263828 50%,
+        #314833 100%
+    );
+    border-bottom: 1px solid #162417;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.52),
+        inset 0 -1px 0 rgba(140, 230, 69, 0.22);
+}
+
+.sidebar-box-header::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #eaffc9, #76d636 65%, #2b6e18 100%);
+    box-shadow: 0 0 6px rgba(118, 214, 54, 0.85);
+    flex-shrink: 0;
+}
+
+.sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Botões verticais estilo Windows Vista */
+.vista-nav-btn {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    font-family: var(--font-vista);
+    font-size: 12.8px;
+    font-weight: 500;
+    color: #e4f2e2;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 1px solid rgba(114, 168, 108, 0.34);
+    background: linear-gradient(
+        180deg,
+        rgba(86, 114, 88, 0.38) 0%,
+        rgba(48, 72, 50, 0.42) 48%,
+        rgba(18, 33, 19, 0.65) 51%,
+        rgba(30, 52, 32, 0.52) 100%
+    );
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 1px 3px rgba(0, 0, 0, 0.42);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+    transition: all 0.18s ease;
+    overflow: hidden;
+}
+
+.vista-nav-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+    transition: transform 0.18s ease;
+}
+
+.vista-nav-btn .btn-label {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vista-nav-btn .nav-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    color: #d6f7cb;
+    background: rgba(8, 20, 9, 0.65);
+    border: 1px solid rgba(118, 214, 54, 0.38);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+/* Hover com brilho verde/azul translúcido (Aero Glass Vista) */
+.vista-nav-btn:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(175, 255, 235, 0.65), 0 1px 2px rgba(0, 0, 0, 0.9);
+    border-color: #6df0cf;
+    background: linear-gradient(
+        180deg,
+        rgba(116, 235, 224, 0.44) 0%,
+        rgba(42, 168, 152, 0.48) 48%,
+        rgba(14, 96, 86, 0.72) 51%,
+        rgba(58, 196, 118, 0.56) 100%
+    );
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        inset 0 -1px 5px rgba(118, 255, 210, 0.35),
+        0 0 12px rgba(72, 226, 190, 0.45),
+        0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.vista-nav-btn:hover svg {
+    transform: scale(1.1);
+}
+
+.vista-nav-btn.is-active {
+    color: #ffffff;
+    font-weight: 600;
+    border-color: #8ce645;
+    background: linear-gradient(
+        180deg,
+        rgba(142, 230, 86, 0.52) 0%,
+        rgba(64, 156, 48, 0.62) 48%,
+        rgba(24, 88, 26, 0.82) 51%,
+        rgba(66, 178, 56, 0.66) 100%
+    );
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        inset 0 -2px 6px rgba(180, 255, 110, 0.42),
+        0 0 10px rgba(118, 214, 54, 0.48);
+}
+
+.vista-nav-btn.is-active .nav-count {
+    background: rgba(14, 42, 14, 0.82);
+    border-color: rgba(210, 255, 170, 0.72);
+    color: #ffffff;
+}
+
+/* Caixa de informações / estatísticas do acervo */
+.sidebar-stats {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed rgba(118, 214, 54, 0.22);
+}
+
+.stat-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.stat-label {
+    color: var(--text-muted);
+}
+
+.stat-value {
+    color: var(--accent-lime-card);
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------------------------------------------------------
+   4B. ÁREA PRINCIPAL DE CONTEÚDO (DIREITA)
+   --------------------------------------------------------- */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* Cabeçalho de seção com barra metálica escura e título centralizado */
+.section-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid #4c8046;
+    background: linear-gradient(
+        180deg,
+        #566b57 0%,
+        #344836 47%,
+        #142115 50%,
+        #1f3320 100%
+    );
+    box-shadow:
+        0 0 0 1px rgba(4, 10, 4, 0.75),
+        0 4px 12px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(118, 214, 54, 0.28);
+    overflow: hidden;
+}
+
+.section-bar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 48%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02));
+    pointer-events: none;
+}
+
+.section-bar h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    color: var(--text-title);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(118, 214, 54, 0.28);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-bar h2::before,
+.section-bar h2::after {
+    content: "";
+    display: inline-block;
+    width: 36px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(140, 230, 69, 0.75));
+}
+
+.section-bar h2::after {
+    background: linear-gradient(90deg, rgba(140, 230, 69, 0.75), transparent);
+}
+
+/* Banner promocional / destaque com borda brilhante */
+.promo-banner {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #6ec938;
+    min-height: 185px;
+    display: flex;
+    align-items: center;
+    padding: 24px 28px;
+    background-color: #0e2912;
+    background-image:
+        linear-gradient(
+            95deg,
+            rgba(7, 23, 10, 0.92) 0%,
+            rgba(11, 36, 16, 0.84) 48%,
+            rgba(16, 56, 26, 0.46) 78%,
+            rgba(12, 42, 22, 0.35) 100%
+        ),
+        url("https://images.pexels.com/photos/353471/pexels-photo-353471.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200");
+    background-size: cover;
+    background-position: center;
+    box-shadow:
+        0 0 0 1px rgba(6, 18, 6, 0.88),
+        0 0 20px rgba(118, 214, 54, 0.26),
+        0 8px 22px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.58),
+        inset 0 0 0 1px rgba(165, 255, 118, 0.26);
+}
+
+/* Reflexo de vidro curvo sobre a metade superior do banner */
+.promo-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -8%;
+    right: -8%;
+    height: 52%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(225, 255, 220, 0.08) 68%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    border-radius: 0 0 50% 50% / 0 0 38% 38%;
+    pointer-events: none;
+}
+
+/* Bolhas decorativas sutis estilo Frutiger Aero à direita do banner */
+.banner-bubbles {
+    position: absolute;
+    right: 22px;
+    top: 0;
+    bottom: 0;
+    width: 190px;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(220, 255, 230, 0.55);
+    background: radial-gradient(
+        circle at 30% 28%,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(165, 255, 220, 0.16) 28%,
+        rgba(118, 214, 54, 0.12) 70%,
+        rgba(255, 255, 255, 0.34) 100%
+    );
+    box-shadow:
+        inset -3px -4px 8px rgba(72, 224, 180, 0.32),
+        0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.bubble-1 { width: 76px; height: 76px; right: 20px; top: 26px; }
+.bubble-2 { width: 42px; height: 42px; right: 108px; bottom: 26px; }
+.bubble-3 { width: 24px; height: 24px; right: 16px; bottom: 32px; }
+
+.promo-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+}
+
+.promo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 11px;
+    margin-bottom: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #f6fff0;
+    border-radius: 999px;
+    border: 1px solid rgba(190, 255, 130, 0.72);
+    background: linear-gradient(180deg, rgba(124, 218, 58, 0.72) 0%, rgba(36, 108, 28, 0.85) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 2px 6px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.promo-content h3 {
+    margin: 0 0 8px;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9), 0 0 14px rgba(118, 214, 54, 0.32);
+}
+
+.promo-content p {
+    margin: 0 0 15px;
+    font-size: 13.5px;
+    line-height: 1.52;
+    color: #e4f3e2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+}
+
+.promo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Barra compacta de status e ordenação acima da grade */
+.catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, rgba(34, 54, 36, 0.76) 0%, rgba(14, 26, 15, 0.84) 100%);
+    border: 1px solid rgba(90, 148, 82, 0.48);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.toolbar-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.8px;
+    color: var(--text-body);
+}
+
+.toolbar-info strong {
+    color: var(--accent-lime-card);
+}
+
+.reset-filter-btn {
+    display: none;
+    padding: 2px 9px;
+    font-family: var(--font-vista);
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 999px;
+    border: 1px solid #6df0cf;
+    background: linear-gradient(180deg, rgba(58, 178, 162, 0.65) 0%, rgba(18, 92, 82, 0.82) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.reset-filter-btn.is-visible {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toolbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.vista-select {
+    height: 27px;
+    padding: 0 8px;
+    font-family: var(--font-vista);
+    font-size: 12px;
+    color: #eaf8e8;
+    background: linear-gradient(180deg, #324a34 0%, #162617 100%);
+    border: 1px solid #4e8547;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.vista-select option {
+    background: #132414;
+    color: #eaf8e8;
+}
+
+/* =========================================================
+   5. GRADE E CARDS DE JOGOS (AERO GLASS + BOTÕES AQUA 3D)
+   ========================================================= */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Modo alternativo de visualização em lista */
+.games-grid.is-list-view {
+    grid-template-columns: 1fr;
+}
+
+.games-grid.is-list-view .game-card {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.games-grid.is-list-view .game-cover {
+    width: 245px;
+    height: auto;
+    min-height: 156px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.games-grid.is-list-view .game-body {
+    padding: 4px 6px 4px 16px;
+}
+
+.game-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: var(--radius-card);
+    /* Fundo escuro semi-transparente + borda dupla brilhante estilo Aero Glass */
+    background: linear-gradient(
+        180deg,
+        rgba(28, 49, 29, 0.86) 0%,
+        rgba(16, 30, 17, 0.90) 45%,
+        rgba(10, 20, 11, 0.94) 100%
+    );
+    border: 1px solid #4e8a47;
+    box-shadow:
+        0 0 0 1px rgba(4, 12, 4, 0.85),
+        inset 0 0 0 1px rgba(140, 230, 69, 0.24),
+        inset 0 1px 0 rgba(235, 255, 220, 0.48),
+        0 8px 20px rgba(0, 0, 0, 0.56);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    overflow: hidden;
+}
+
+/* Brilho sutil no topo de cada card */
+.game-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10px;
+    right: 10px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(220, 255, 190, 0.75), transparent);
+    pointer-events: none;
+}
+
+.game-card:hover {
+    transform: translateY(-3px);
+    border-color: #8ce645;
+    box-shadow:
+        0 0 0 1px rgba(6, 18, 6, 0.9),
+        inset 0 0 0 1px rgba(168, 255, 110, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 0 20px rgba(118, 214, 54, 0.34),
+        0 14px 28px rgba(0, 0, 0, 0.68);
+}
+
+.game-card.is-hidden {
+    display: none;
+}
+
+/* Capa / Thumbnail com reflexo glossy estilo Web 2.0 */
+.game-cover {
+    position: relative;
+    width: 100%;
+    height: 186px;
+    margin-bottom: 12px;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid rgba(132, 204, 118, 0.55);
+    background: linear-gradient(135deg, #163b22 0%, #0d2318 55%, #1c5442 100%);
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.game-cover img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.38s ease, filter 0.3s ease;
+}
+
+.game-card:hover .game-cover img {
+    transform: scale(1.045);
+    filter: saturate(1.1) brightness(1.04);
+}
+
+/* Reflexo glossy curvo sobre a imagem da capa */
+.game-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -10%;
+    right: -10%;
+    height: 48%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.14) 58%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    border-radius: 0 0 50% 50% / 0 0 42% 42%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Borda interna brilhante e leve vinheta inferior na capa */
+.game-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -18px 24px -10px rgba(4, 14, 6, 0.55);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.game-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.game-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+/* Tag de gênero/ano estilo pílula brilhante Web 2.0 */
+.game-tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f5fff2;
+    border-radius: 999px;
+    border: 1px solid rgba(182, 255, 134, 0.65);
+    background: linear-gradient(180deg, #54a832 0%, #31731e 49%, #1b4d11 51%, #2d6f1d 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        0 2px 5px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Variações harmônicas de pílula Aero por gênero (automáticas via data-genre) */
+.game-card[data-genre="aventura"] .game-tag {
+    border-color: rgba(132, 248, 240, 0.72);
+    background: linear-gradient(180deg, #2cb2bd 0%, #177885 49%, #0c4d57 51%, #1a7a82 100%);
+}
+.game-card[data-genre="acao"] .game-tag {
+    border-color: rgba(138, 212, 255, 0.72);
+    background: linear-gradient(180deg, #3291d9 0%, #1b5e9c 49%, #0f3a6b 51%, #1f64a3 100%);
+}
+.game-card[data-genre="corrida"] .game-tag {
+    border-color: rgba(214, 248, 128, 0.72);
+    background: linear-gradient(180deg, #8cb322 0%, #5a7a12 49%, #384f08 51%, #5c7d14 100%);
+}
+.game-card[data-genre="rpg"] .game-tag {
+    border-color: rgba(138, 250, 178, 0.72);
+    background: linear-gradient(180deg, #2fb562 0%, #1a7a40 49%, #0e4f28 51%, #1e8045 100%);
+}
+
+.game-platform {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #c2dfc0;
+    border-radius: 999px;
+    border: 1px solid rgba(118, 168, 114, 0.36);
+    background: rgba(10, 22, 11, 0.72);
+}
+
+/* Botão sutil de favorito (adicionado automaticamente via JS para manter o HTML limpo) */
+.fav-toggle-btn {
+    margin-left: auto;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+    color: #88a886;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 1px solid rgba(118, 178, 110, 0.3);
+    background: linear-gradient(180deg, rgba(64, 92, 66, 0.42), rgba(14, 26, 15, 0.72));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: all 0.18s ease;
+}
+
+.fav-toggle-btn:hover {
+    color: #ffe86b;
+    border-color: rgba(255, 232, 107, 0.65);
+    box-shadow: 0 0 8px rgba(255, 232, 107, 0.35);
+}
+
+.fav-toggle-btn.is-fav {
+    color: #ffe85e;
+    border-color: #ffe85e;
+    background: linear-gradient(180deg, rgba(162, 148, 36, 0.52), rgba(58, 52, 10, 0.85));
+    box-shadow: 0 0 10px rgba(255, 232, 94, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+/* Título do jogo em verde-limão (#8ce645) */
+.game-title {
+    margin: 0 0 7px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--accent-lime-card);
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85);
+    transition: color 0.18s ease, text-shadow 0.18s ease;
+}
+
+.game-card:hover .game-title {
+    color: #adff63;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(140, 230, 69, 0.38);
+}
+
+.game-desc {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-body);
+}
+
+.game-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+/* Botão 3D de vidro arredondado (estilo Aqua / Windows Vista) */
+.aqua-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 22px;
+    font-family: var(--font-vista);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 999px;
+    border: 1px solid #164710;
+    background:
+        radial-gradient(ellipse 90% 65% at 50% 98%, #b9ff5e 0%, rgba(118, 214, 54, 0.5) 45%, transparent 78%),
+        linear-gradient(180deg, #63c232 0%, #3a961f 48%, #216b12 52%, #3fa824 100%);
+    box-shadow:
+        0 0 0 1px rgba(162, 255, 114, 0.42),
+        0 4px 10px rgba(0, 0, 0, 0.58),
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -3px 7px rgba(195, 255, 120, 0.55);
+    text-shadow: 0 1px 3px rgba(0, 28, 0, 0.95);
+    transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    overflow: hidden;
+}
+
+/* Reflexo de gel branco na metade superior do botão Aqua */
+.aqua-btn::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 2px;
+    left: 8px;
+    right: 8px;
+    height: 46%;
+    border-radius: 999px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.74) 0%,
+        rgba(255, 255, 255, 0.24) 65%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+    pointer-events: none;
+}
+
+.aqua-btn:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+    text-shadow: 0 1px 3px rgba(0, 28, 0, 0.95), 0 0 8px rgba(220, 255, 180, 0.55);
+    box-shadow:
+        0 0 0 1px rgba(200, 255, 150, 0.78),
+        0 0 16px rgba(118, 214, 54, 0.72),
+        0 6px 14px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 9px rgba(215, 255, 150, 0.78);
+}
+
+.aqua-btn:active {
+    transform: translateY(1px);
+    filter: brightness(0.95);
+    box-shadow:
+        0 0 0 1px rgba(150, 235, 100, 0.5),
+        0 2px 5px rgba(0, 0, 0, 0.65),
+        inset 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+/* Variante azul-água (Aqua secundário para o banner/modais) */
+.aqua-btn-blue {
+    border-color: #0b3d4a;
+    background:
+        radial-gradient(ellipse 90% 65% at 50% 98%, #7af8ff 0%, rgba(44, 188, 204, 0.48) 45%, transparent 78%),
+        linear-gradient(180deg, #35a8c4 0%, #197896 48%, #0d4e66 52%, #1d88a3 100%);
+    box-shadow:
+        0 0 0 1px rgba(132, 240, 255, 0.42),
+        0 4px 10px rgba(0, 0, 0, 0.58),
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -3px 7px rgba(145, 250, 255, 0.5);
+}
+
+.aqua-btn-blue:hover {
+    box-shadow:
+        0 0 0 1px rgba(175, 248, 255, 0.82),
+        0 0 16px rgba(76, 224, 210, 0.72),
+        0 6px 14px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 9px rgba(175, 252, 255, 0.75);
+}
+
+.btn-icon {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    line-height: 1;
+}
+
+/* Mensagem quando nenhum jogo corresponde ao filtro/busca */
+.empty-state {
+    display: none;
+    text-align: center;
+    padding: 34px 20px;
+    border-radius: 10px;
+    border: 1px dashed rgba(118, 214, 54, 0.5);
+    background: rgba(11, 22, 12, 0.78);
+}
+
+.empty-state.is-visible {
+    display: block;
+}
+
+.empty-state h3 {
+    margin: 0 0 6px;
+    color: var(--accent-lime-card);
+    font-size: 1.08rem;
+}
+
+.empty-state p {
+    margin: 0 0 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* =========================================================
+   6. RODAPÉ (ESTILO WEB 2.0 / ARQUIVO)
+   ========================================================= */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 22px;
+    background: linear-gradient(180deg, rgba(22, 42, 23, 0.92) 0%, rgba(8, 17, 9, 0.96) 100%);
+    border-top: 1px solid #41703b;
+    box-shadow: inset 0 1px 0 rgba(210, 255, 190, 0.22);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.footer-text strong {
+    color: #e6f6e4;
+}
+
+.footer-text p {
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* Selos clássicos Web 2.0 (88x31 inspirados em The Frutiger Aero Archive) */
+.web2-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+}
+
+.web2-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e8ffe2;
+    border-radius: 4px;
+    border: 1px solid #589450;
+    background: linear-gradient(180deg, #4b6d4c 0%, #274228 49%, #132414 51%, #1f3a20 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.web2-badge span {
+    color: #8ce645;
+}
+
+/* =========================================================
+   7. JANELA MODAL AERO GLASS (GUIA DE EDIÇÃO / SOBRE / DEMO)
+   ========================================================= */
+.aero-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(3, 10, 4, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.aero-modal-backdrop.is-open {
+    display: flex;
+}
+
+.aero-window {
+    width: 100%;
+    max-width: 620px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    padding: 6px;
+    background: linear-gradient(180deg, rgba(78, 128, 76, 0.86) 0%, rgba(26, 52, 28, 0.92) 45%, rgba(16, 36, 18, 0.94) 100%);
+    border: 1px solid #8ce645;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.85),
+        0 0 30px rgba(118, 214, 54, 0.35),
+        0 20px 55px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    animation: modalPop 0.2s ease-out;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.aero-window-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px 7px;
+    gap: 10px;
+}
+
+.aero-window-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+
+/* Botão fechar clássico estilo Windows Vista */
+.vista-close-btn {
+    width: 34px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-vista);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 1px solid #4f1212;
+    background: linear-gradient(180deg, #e0726b 0%, #bf362d 49%, #8f1d16 51%, #c23f36 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), 0 1px 3px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.vista-close-btn:hover {
+    filter: brightness(1.18);
+    box-shadow: 0 0 10px rgba(255, 92, 82, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.aero-window-body {
+    background: #0f1d10;
+    border: 1px solid #355e31;
+    border-radius: 5px;
+    padding: 18px;
+    overflow-y: auto;
+    color: var(--text-body);
+    font-size: 13.2px;
+    line-height: 1.55;
+}
+
+.aero-window-body h4 {
+    margin: 14px 0 6px;
+    color: var(--accent-lime-card);
+    font-size: 14px;
+}
+
+.aero-window-body h4:first-child {
+    margin-top: 0;
+}
+
+.aero-window-body ol,
+.aero-window-body ul {
+    margin: 6px 0 12px;
+    padding-left: 20px;
+}
+
+.aero-window-body li {
+    margin-bottom: 5px;
+}
+
+.code-snippet-wrap {
+    position: relative;
+    margin: 10px 0 12px;
+}
+
+.code-snippet {
+    margin: 0;
+    padding: 12px;
+    overflow-x: auto;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #c8f7be;
+    background: #071008;
+    border: 1px solid #3c6b37;
+    border-radius: 6px;
+    white-space: pre;
+}
+
+.modal-demo-cover {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #4e8a47;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.modal-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgba(118, 214, 54, 0.1);
+    border: 1px solid rgba(118, 214, 54, 0.38);
+    font-size: 12.2px;
+    color: #dff5db;
+}
+
+.site-footer code,
+.aero-window-body code {
+    color: #a9ff5e;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.92em;
+    background: rgba(5, 14, 6, 0.65);
+    border: 1px solid rgba(118, 214, 54, 0.26);
+    border-radius: 3px;
+    padding: 1px 5px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+/* =========================================================
+   8. RESPONSIVIDADE (TABLET E CELULAR)
+   ========================================================= */
+@media (max-width: 840px) {
+    body {
+        padding: 12px 10px 24px;
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .header-right {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .vista-search {
+        flex: 1;
+        min-width: 190px;
+    }
+
+    .layout-body {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .mobile-sidebar-toggle {
+        display: flex;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: none;
+    }
+
+    .sidebar.is-open {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+    }
+
+    .banner-bubbles {
+        display: none;
+    }
+
+    .games-grid.is-list-view .game-card {
+        flex-direction: column;
+    }
+
+    .games-grid.is-list-view .game-cover {
+        width: 100%;
+        height: 186px;
+        margin-bottom: 12px;
+    }
+
+    .games-grid.is-list-view .game-body {
+        padding: 0;
+    }
+}
+
+@media (max-width: 580px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .aero-orb {
+        width: 54px;
+        height: 54px;
+    }
+
+    .aero-orb svg {
+        width: 29px;
+        height: 29px;
+    }
+
+    .promo-banner {
+        padding: 18px;
+    }
+
+    .section-bar h2::before,
+    .section-bar h2::after {
+        display: none;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .vista-aurora-bg::before,
+    .vista-aurora-bg::after,
+    .aero-window {
+        animation: none;
+    }
+    .game-card,
+    .game-cover img,
+    .aqua-btn,
+    .vista-nav-btn,
+    .aero-orb {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   9. UTILITÁRIOS (substituem antigos estilos inline)
+   ========================================================= */
+.modal-actions-start {
+    justify-content: flex-start;
+    margin-top: 8px;
+    margin-bottom: 14px;
+}
+
+.game-meta-demo {
+    margin-bottom: 6px;
+}
+
+.demo-game-title {
+    margin-top: 6px;
+    font-size: 1.15rem;
+}
