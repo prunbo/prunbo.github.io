@@ -1,2 +1,2 @@
 # prunbo.github.io
-prunbo Website
+https://prunbo.github.io
